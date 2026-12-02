@@ -403,3 +403,24 @@ html[lang="en"] .product-cover .cover-title{font-size:clamp(21px,2vw,30px)}html[
 .column-article h2 { font-size:1.5rem; margin:0; }
 .column-article .column-intro { font-size:1.2rem; }
 @media(max-width:760px){.column-grid { grid-template-columns:1fr; }}
+
+/* Keep the supplied artwork legible against the light discs in either theme. */
+.brand-wall li { isolation: isolate; overflow: hidden; }
+.brand-wall img[src$="/gauss.webp"],
+.brand-wall img[src$="/fengjie.webp"] { clip-path: circle(49%); }
+.brand-wall img[src$="/jinghui.webp"] { border-radius: 30%; }
+.brand-wall img[src$="/nanbanyuan-academy.webp"] {
+  mix-blend-mode: multiply;
+  transform: scale(1.08);
+}
+.brand-wall img[src$="/xinbao.webp"] {
+  filter: brightness(1.25) contrast(1.08);
+  mix-blend-mode: multiply;
+  transform: scale(1.08);
+}
+.brand-wall img[src$="/super-assistant.webp"] {
+  mask: url("assets/brands/wall/assistant-outline.svg") center / 100% 100% no-repeat;
+}
+.brand-wall img[src$="/curio.webp"] {
+  mask: url("assets/brands/wall/curio-outline.svg") center / 100% 100% no-repeat;
+}
