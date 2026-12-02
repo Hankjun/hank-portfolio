@@ -24,7 +24,23 @@ function filtered(){return activeProducts().filter(p=>(activeCategory==='all'||p
 function renderResults(){if(page.type!=='shop')return;const products=filtered();document.querySelector('#catalogGrid').innerHTML=products.length?products.slice(0,limit).map(p=>productCard(p,ctx)).join(''):`<p class="empty-state">${ctx.t('shop.empty')}</p>`;document.querySelector('#resultCount').textContent=`${ctx.t('shop.shown')} ${Math.min(products.length,limit)} ${ctx.t('shop.of')} ${products.length}`;document.querySelector('#catalogMore').hidden=products.length<=limit;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===activeCategory)));document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tag===activeTag)));updateCartState();}
 let consoleTimer;
 function stopConsole(){clearInterval(consoleTimer);consoleTimer=null;document.querySelectorAll('[data-screen]').forEach(el=>el.classList.remove('is-live'));const narration=document.querySelector('#consoleNarration');if(narration)narration.textContent=narration.dataset.idle;const button=document.querySelector('[data-action="console-demo"]');if(button){button.setAttribute('aria-pressed','false');button.textContent=lang==='zh'?'播放协作演示':'Play walkthrough';}}
-function initialize(){stopConsole();document.querySelector('#site').innerHTML=renderPage(page,lang,data,rootURL.href);ctx=context(lang,data,rootURL.href);document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=pageTitle();const description=document.querySelector('meta[name="description"]');if(description)description.content=ctx.t('hero.description');const need=document.querySelector('#need'),requested=new URL(location.href).searchParams.get('service');if(need&&data.flagships.some(f=>f.id===requested))need.value=requested;renderResults();updateCartState();if(matchMedia('(max-width:680px)').matches)document.querySelectorAll('.service-delivery').forEach(el=>el.open=false);if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));}}
+function syncPage() {
+ const site = document.querySelector('#site');
+ const modulePath = document.querySelector('script[src*="site.mjs"]').getAttribute('src');
+ const base = modulePath.slice(0, modulePath.lastIndexOf('/') + 1);
+ const template = document.createElement('template');
+ template.innerHTML = renderPage(page, lang, data, base);
+ const existing = Array.from(site.children);
+ const updated = Array.from(template.content.children);
+ if (existing.length !== updated.length) {
+   site.replaceChildren(template.content);
+   return;
+ }
+ updated.forEach((node, index) => {
+   if (!existing[index].isEqualNode(node)) existing[index].replaceWith(node);
+ });
+}
+function initialize(){if(consoleTimer)stopConsole();syncPage();ctx=context(lang,data,rootURL.href);document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=pageTitle();const description=document.querySelector('meta[name="description"]');if(description)description.content=ctx.t('hero.description');const need=document.querySelector('#need'),requested=new URL(location.href).searchParams.get('service');if(need&&data.flagships.some(f=>f.id===requested))need.value=requested;renderResults();updateCartState();if(matchMedia('(max-width:680px)').matches)document.querySelectorAll('.service-delivery').forEach(el=>el.open=false);if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));}}
 function pageTitle(){const{t,b}=ctx;if(page.type==='column')return columnTitle(page.id,lang)+' · '+t('site.name');if(page.type==='journal')return t('nav.about')+' · '+t('site.name');if(page.type==='contact')return t('nav.contact')+' · '+t('site.name');if(page.type==='shop')return t('nav.shop')+' · '+t('site.name');if(page.type==='service')return b(data.flagships.find(f=>f.id===page.id).name)+' · '+t('site.name');if(page.type==='case')return b(data.cases.find(f=>f.id===page.id).name)+' · '+t('site.name');if(page.type==='research')return t('book.title')+' · '+t('site.name');return t('site.name');}
 function initAnalytics(){const a=data.config.analytics;if(!a?.provider||!a.src||!a.domain)return;if(!['plausible','umami'].includes(a.provider))return;const s=document.createElement('script');s.src=a.src;s.defer=true;if(a.provider==='plausible')s.dataset.domain=a.domain;else s.dataset.websiteId=a.domain;document.head.append(s);}
 document.addEventListener('click',async e=>{const category=e.target.closest('[data-category]');if(category){activeCategory=category.dataset.category;limit=6;renderResults();const u=new URL(location.href);if(activeCategory==='all')u.searchParams.delete('category');else u.searchParams.set('category',activeCategory);history.replaceState(null,'',u);return;}const tag=e.target.closest('[data-tag]');if(tag){activeTag=tag.dataset.tag;limit=6;renderResults();return;}const button=e.target.closest('[data-action]');if(button){const action=button.dataset.action,id=button.dataset.id;
@@ -49,17 +65,15 @@ async function loadLanguage(language) {
 }
 try {
  const preferred = new URL(location.href).searchParams.get('lang') || readStore('hank-language', null);
- const configRequest = loadJSON('data/config.json');
- const languageRequest = configRequest.then(config => preferred || config.defaultLanguage);
- const dictionaryRequest = (preferred ? Promise.resolve(preferred) : languageRequest).then(language =>
-   loadJSON('i18n/' + (language === 'en' ? 'en' : 'zh') + '.json'));
- const [entries, dictionary, language] = await Promise.all([
-   Promise.all(files.map(async name => [name, await (name === 'config' ? configRequest : loadJSON('data/' + name + '.json'))])),
-   dictionaryRequest, languageRequest
+ const initialLanguage = preferred === 'en' ? 'en' : 'zh';
+ const [entries, dictionary] = await Promise.all([
+   Promise.all(files.map(async name => [name, await loadJSON('data/' + name + '.json')])),
+   loadJSON('i18n/' + initialLanguage + '.json')
  ]);
- lang = language === 'en' ? 'en' : 'zh';
  data = Object.fromEntries(entries);
- data.i18n = {[lang]: dictionary};
+ data.i18n = {[initialLanguage]: dictionary};
+ lang = (preferred || data.config.defaultLanguage) === 'en' ? 'en' : 'zh';
+ await loadLanguage(lang);
  const saved=readStore('hank-shop-interest-v2',readStore('hank-shop-interest-v1',[]));cart=Array.isArray(saved)?[...new Set(saved)].filter(id=>data.products.some(p=>p.id===id&&p.published)):[];months=Number(readStore('hank-training-months-v2',1));if(![1,2,3].includes(months))months=1;const requestedCategory=new URL(location.href).searchParams.get('category');if(categories.includes(requestedCategory))activeCategory=requestedCategory;ctx=context(lang,data,rootURL.href);initialize();initAnalytics();}catch(error){console.error('Hank site loading:',error);const status=document.createElement('p');status.className='wrap no-js-note';status.setAttribute('role','status');status.textContent='暂时无法载入交互功能，请刷新重试。 Interactive features could not load. Please refresh.';document.querySelector('#site').append(status);}
 
 document.addEventListener('click',e=>{if(e.target.closest('#screenDialog a'))document.querySelector('#screenDialog').close();});
