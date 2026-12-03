@@ -1,3 +1,30 @@
+const assistantTitles = [
+  "【第1篇】超级助理：一个可以同时操盘8个项目的新型职业模型",
+  "【第2篇】我如何用“超级助理模型”操盘多个社群项目：从活动、咨询到供给协同",
+  "【第3篇】一场试饮会，是如何被我设计成一个“IP孵化工具”的？",
+  "【第4篇】项目合伙人难带？我用“任务卡+角色剧本”解决分歧",
+  "【第5篇】我没有团队，却运营着一支高效执行网：超级助理的“云协作方法”",
+  "【第6篇】我如何用一套知识OS，构建自己的“个人助理式大脑”？",
+  "【第7篇】超级助理的一周，是怎么安排的？任务节奏 × 内容节奏 × 能量节奏全公开",
+  "【第8篇】超级助理不靠热情活着，而是靠系统生存",
+  "【第9篇】如何打造一款属于你的“超级助理产品”？服务×流程×界面三合一",
+  "【第10篇】如何用超级助理模型打造一套“标准产品菜单”？5种打法快速形成产品矩阵",
+  "【第11篇】超级助理如何打造“低成本试用场”？从小饭桌、共创会到试饮局的引流转化模型",
+  "【第12篇】超级助理的内容系统：如何稳定输出高质量内容而不耗尽自己？",
+  "【第13篇】超级助理的私域模型：不打扰、不追着卖，却能稳定成交的关系通路",
+  "【第14篇】超级助理的终极模型：如何构建一个“结构驱动型商业系统”？",
+  "路线图：超级助理 2.0 四大进阶专题概览",
+  "超级助理 × AI：如何打造一位结构型AI助理？",
+  "超级助理 × 零成本组织：如何让项目“自动发生”？",
+  "超级助理 × 联名模型：如何用一套系统协同多个主理人？",
+  "超级助理 × 授权体系：如何复制并授权自己的操作系统？",
+  "超级助理 3.0｜模块化事业体雏形：如何从“一个操盘手”变成“一个可复制的事业单元”？",
+  "超级助理事业体 × 收入模型设计：结构驱动的多流变现系统",
+  "超级助理 × 合伙人制度设计：用角色剧本 + 节奏系统吸引并协同协作者",
+  "超级助理授权产品包打包指南：如何把系统变成一个可销售的结构工具？",
+  "超级助理 × 城市分舵 / 行业工作室建设指南：如何落地你的系统型事业体？"
+];
+
 const columns = [
   {
     id: 'philosophy', path: 'journal/#philosophy',
@@ -6,20 +33,8 @@ const columns = [
   },
   {
     id: 'assistant-os', path: 'journal/assistant-os/',
-    zh: ['超级助理 OS','一份会议记录，怎样变成可执行的任务？从资料归档、共享记忆到智能体接力，拆解个人工作流。','阅读工作流笔记'],
-    en: ['Super Assistant OS','Follow a meeting note through filing, shared memory and agent handoffs into a task you can act on.','Read the workflow notes'],
-    notes: {
-      zh: [
-        ['把会议记录变成任务单','会后先把客户原话、已做决定和待确认项分开。让助理按“谁负责、交付什么、何时验收”整理行动项，缺少负责人或日期的条目留给人确认。'],
-        ['让下一次对话接得上','为项目留一页共享记忆，记下当前目标、最近决定和原始资料链接。下次启动任务，先读取这一页，再核对原文中的报价、日期和交付范围。'],
-        ['给智能体一个明确的交接点','整理资料的助理交出原文索引，写作助理据此起草方案。交接时附上引用出处和待核实问题，由负责人核对后定稿，再把决定写回项目记录。']
-      ],
-      en: [
-        ['Turn meeting notes into tasks','Separate the client’s words, decisions and open questions. Ask the assistant to list an owner, deliverable and review date for each action. Flag missing details for human confirmation.'],
-        ['Carry context into the next session','Keep a shared project note with the current objective, recent decisions and links to originals. Start the next task there, then verify prices, dates and scope against the source.'],
-        ['Define the handoff','The research assistant delivers an index of sources. The writing assistant uses it to draft the proposal and flags unresolved questions. The owner verifies the draft and records the final decisions.']
-      ]
-    }
+    zh: ['超级助理 OS','汉克在小报童「超级助理工作室」发表的 24 篇原文，从多项目操盘到授权与城市分舵。','阅读系列文章'],
+    en: ['Super Assistant OS','24 original Chinese essays by Hank on managing projects, organizing collaborators and licensing a working system.','Browse the series']
   },
   {
     id: 'ai-native-organization', path: 'journal/ai-native-organization/',
@@ -55,5 +70,17 @@ export function columnTitle(id,lang) {
 export function columnArticle(c,id) {
   const column=columns.find(item=>item.id===id);
   const [name,intro]=column[c.lang];
+  if (id === 'assistant-os') {
+    const zh = c.lang === 'zh';
+    const sections = [[0,14,zh?'基础篇':'Foundations'],[14,19,zh?'2.0 进阶专题':'2.0 · Advanced topics'],[19,24,zh?'3.0 事业体':'3.0 · Building a business']];
+    const groups = sections.map(([start,end,label]) => {
+      const links = assistantTitles.slice(start,end).map((title,i) => {
+        const number = String(start+i+1).padStart(2,'0');
+        return `<li><a href="${c.url('journal/assistant-os/'+number+'/')}">${title}</a></li>`;
+      }).join('');
+      return `<section><h2>${label}</h2><ol class="series-list" start="${start+1}">${links}</ol></section>`;
+    }).join('');
+    return `<main class="section" id="main"><article class="wrap column-article"><a class="text-link" href="${c.url('#about')}">${zh?'返回个人专栏':'Back to Personal Column'}</a><h1>${name}</h1><p class="column-intro">${intro}</p>${groups}</article></main>`;
+  }
   return `<main class="section" id="main"><article class="wrap column-article"><a class="text-link" href="${c.url('#about')}">${c.lang==='zh'?'返回个人专栏':'Back to Personal Column'}</a><h1>${name}</h1><p class="column-intro">${intro}</p>${column.notes[c.lang].map(([title,body])=>`<section><h2>${title}</h2><p>${body}</p></section>`).join('')}</article></main>`;
 }
