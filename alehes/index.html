@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ALEHES 爱俐海斯品牌参谋 · 肌肤感知图鉴与视觉档案</title>
+<title>ALEHES 爱俐海斯｜品牌参谋站</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="爱俐海斯品牌参谋。翻阅肌肤感知图鉴，对照六款产品质地，跟着江南四季探索概念海报、产品静物、肌肤肖像、视觉元素、日常场景、东方美学与成分科学。">
+<meta name="description" content="ALEHES 爱俐海斯品牌参谋站，供品牌团队开展策略研究、产品分析、视觉参考与内容策划。">
 <link rel="icon" href="icon.svg">
 <style>*{box-sizing:border-box}
 :root{--ink:#1f292a;--faded:#727f7e;--line:#e7ebea;--accent:#117e78;--paper:#fff;--rail:clamp(234px,19.1vw,300px);--edge:clamp(24px,2.6vw,54px);--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--roman:"Baskerville","Times New Roman",serif}
@@ -400,12 +400,32 @@ dialog p{margin:9px 0;line-height:1.7}
 @media(min-width:370px) and (max-width:760px){.quick [data-senses]{display:flex}.quick{gap:2.65vw}.quick svg{display:none}}
 @media(max-width:369px){.quick [data-senses]{display:flex}.quick button[data-page="0"]{display:none}}
 @media(max-width:760px){.at-title p{text-wrap:balance}#at-list button{height:49px}}
+.signature{white-space:nowrap}
+.signature span{display:flex;align-items:center;line-height:1.1;letter-spacing:.16em}
+.signature b{font-weight:500;color:#116c68;border-left:1px solid #206a6866;padding-left:.86em;margin-left:.7em}
+@media(max-width:990px){
+.signature{flex-direction:column;align-items:flex-start;gap:5px}
+.signature span{font-size:12px;letter-spacing:.08em}
+.signature b{padding-left:.55em;margin-left:.5em}
+}
+@media(max-width:760px){
+.signature span{font-size:11px;letter-spacing:.02em}
+.signature b{padding-left:.4em;margin-left:.3em}
+.quick{gap:min(2.1vw,16px)}
+}
+@media(max-width:390px){
+.quick{gap:1.6vw}.quick button{letter-spacing:0}
+.logo{gap:8px;margin-left:12px}.logo strong{font-size:22px}.logo>span{letter-spacing:0}
+}
+@media(max-width:350px){
+.logo strong{font-size:18px}.logo>span{font-size:11px}.logo .bar{margin-inline:4px}
+}
 
 #at-back{margin-bottom:12px}@media(max-width:950px){#at-back{margin-bottom:0}.aside-foot{display:flex}}dialog:not([open]){display:none}dialog[open]{position:fixed;inset:0;margin:auto;z-index:100;overflow:auto}</style></head>
 <body>
 <section id="dna" aria-label="爱俐海斯品牌主张" data-scene="0">
   <div class="mast">
-    <a href="./" class="signature" aria-label="爱俐海斯首页">ALEHES<span>爱俐海斯</span></a>
+    <a href="./" class="signature" aria-label="ALEHES 爱俐海斯品牌参谋站首页">ALEHES<span>爱俐海斯<b>品牌参谋站</b></span></a>
     <div class="quick">
       <button data-senses="atlas">感知图鉴</button><button id="mapOpen">品牌脉络</button><button data-page="9">品牌型录</button><button data-page="10">产品档案</button>
       <button data-page="0">视觉档案 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
@@ -470,7 +490,7 @@ dialog p{margin:9px 0;line-height:1.7}
 </dialog>
 <div id="archive">
 <aside>
-<a class="logo" href="./" aria-label="爱俐海斯品牌参谋首页"><strong>ALEHES</strong><span>爱俐海斯<span class="bar"></span>品牌参谋</span></a>
+<a class="logo" href="./" aria-label="ALEHES 爱俐海斯品牌参谋站首页"><strong>ALEHES</strong><span>爱俐海斯<span class="bar"></span>品牌参谋站</span></a>
 <div class="kicker">原型分类</div>
 <nav aria-label="原型分类" id="categories"></nav>
 <div class="aside-foot"><button id="at-back" data-senses="atlas" data-icon="book" aria-label="回到感知图鉴">感知图鉴</button><button id="about" data-icon="info">关于档案</button></div>
@@ -583,8 +603,8 @@ dialog p{margin:9px 0;line-height:1.7}
 </dialog>
 <dialog id="intro" aria-labelledby="intro-title">
 <button class="close" data-icon="close" aria-label="关闭介绍"></button><div class="smallLogo">ALEHES</div>
-<h2 id="intro-title">爱俐海斯品牌参谋</h2>
-<p>这是一册为爱俐海斯编排的视觉档案。沿着「感知之美」「肌肤解码」「日常有光」三条线索，从肌肤的细微表情，看到一滴水里的光。</p>
+<h2 id="intro-title">爱俐海斯品牌参谋站</h2>
+<p>这里汇集爱俐海斯的品牌策略、产品资料与视觉提案，供团队讨论品牌定位、比较产品特点和策划内容。</p>
 <p>图像由 AI 创作，用于品牌视觉提案。产品外观与植物、成分图均为概念示意，实际包装与配方请以正式产品资料为准。</p>
 <p class="small">收藏保存在当前浏览器中。</p>
 </dialog>

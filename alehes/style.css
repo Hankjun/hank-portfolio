@@ -391,5 +391,25 @@ dialog p{margin:9px 0;line-height:1.7}
 @media(min-width:370px) and (max-width:760px){.quick [data-senses]{display:flex}.quick{gap:2.65vw}.quick svg{display:none}}
 @media(max-width:369px){.quick [data-senses]{display:flex}.quick button[data-page="0"]{display:none}}
 @media(max-width:760px){.at-title p{text-wrap:balance}#at-list button{height:49px}}
+.signature{white-space:nowrap}
+.signature span{display:flex;align-items:center;line-height:1.1;letter-spacing:.16em}
+.signature b{font-weight:500;color:#116c68;border-left:1px solid #206a6866;padding-left:.86em;margin-left:.7em}
+@media(max-width:990px){
+.signature{flex-direction:column;align-items:flex-start;gap:5px}
+.signature span{font-size:12px;letter-spacing:.08em}
+.signature b{padding-left:.55em;margin-left:.5em}
+}
+@media(max-width:760px){
+.signature span{font-size:11px;letter-spacing:.02em}
+.signature b{padding-left:.4em;margin-left:.3em}
+.quick{gap:min(2.1vw,16px)}
+}
+@media(max-width:390px){
+.quick{gap:1.6vw}.quick button{letter-spacing:0}
+.logo{gap:8px;margin-left:12px}.logo strong{font-size:22px}.logo>span{letter-spacing:0}
+}
+@media(max-width:350px){
+.logo strong{font-size:18px}.logo>span{font-size:11px}.logo .bar{margin-inline:4px}
+}
 
 #at-back{margin-bottom:12px}@media(max-width:950px){#at-back{margin-bottom:0}.aside-foot{display:flex}}
