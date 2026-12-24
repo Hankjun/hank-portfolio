@@ -43,7 +43,7 @@ function draw(){
     btn.setAttribute('aria-pressed',key===sku);
     $('#'+key+'-card').hidden=cat!==10||!!query||sku!==key;
   }
-  if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&(cat!==10||w.product===sku)&&query.split(/\s+/).every(word=>[w.product==='cream'?'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺':w.product?'001 焕颜净润洁面膏 100g renewal hydrating cleanser':'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
+  if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&(cat!==10||w.product===sku)&&query.split(/\s+/).every(word=>[productKeywords[w.product]||'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
   updateNav();
   $('#status').textContent=sections[cat][0]+'，'+items.length+' 幅作品';
   gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>8)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
@@ -124,7 +124,12 @@ let x,y;
 $('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('#art').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index-Math.sign(dx))};
 const skuButtons=$$('#products button');
-let sku='cream',jumpTo=null;
+const productKeywords={
+ cleanser:'001 焕颜净润洁面膏 100g renewal hydrating cleanser',
+ cream:'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺',
+ hand:'003 手霜 护手霜 40g 手部护理 花鸟 bio-polysaccharides nourishing hand cream'
+};
+let sku='hand',jumpTo=null;
 for(const btn of skuButtons){
  if(location.hash==='#'+btn.dataset.sku){sku=btn.dataset.sku;cat=10}
  btn.onclick=()=>{sku=btn.dataset.sku;choose(10)};

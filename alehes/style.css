@@ -159,3 +159,6 @@ dialog p{margin:9px 0;line-height:1.7}
 @media(max-width:700px){.product{grid-template-columns:1fr}.pack img{width:70vw;max-width:300px}.spec{padding:20px}}
 
 #products button{letter-spacing:.03em}@media(max-width:420px){#products button{font-size:12px;letter-spacing:0;padding:7px}}
+
+#hand-card{background:#f0faf7}#hand-card .spec small{color:#08736d}@media(max-width:680px){#products{display:grid;grid-template-columns:repeat(3,1fr)}#products button{white-space:pre-line;line-height:1.6;border-radius:8px;padding:7px 2px;font-size:clamp(11px,2.85vw,13px);word-break:keep-all}#products button::first-line{font-size:10px}}
+#products button{gap:6px}@media(max-width:680px){#products button{flex-direction:column;gap:0}#products button span{font-size:10px;letter-spacing:.1em}}
