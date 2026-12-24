@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-const paths={
+const paths={book:'<path d="M12 6C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2v15"/>' ,
 all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 picture:'<rect x="3" y="3.5" width="18" height="17" rx="2"/><circle cx="8.5" cy="9" r="1.7"/><path d="m4 18 5-5 3.5 3.5M11 15l5-5 5 5"/>',
 bottle:'<path d="M9 7V2h6v5M8 7h8l2 3v10a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V10zM9.5 13h5M9.5 16h3"/>',
@@ -23,10 +23,11 @@ try{favorites=new Set(JSON.parse(localStorage.getItem('alehes.saved')||'[]'))}ca
 const gallery=$('#gallery'),nav=$('nav'),detail=$('#detail'),empty=$('#empty'),input=$('input'),form=$('form');
 function matches(w,i){return i===0||i===w.cat||(i===8&&favorites.has(w.id))}
 nav.innerHTML=sections.map(([label,symbol],i)=>(i===8?'<div class="rule"></div>':'')+'<button data-cat="'+i+'">'+icon(symbol)+label+'<b></b></button>').join('');
+nav.insertBefore(nav.lastElementChild,nav.children[1]);
 function updateNav(){
-  $$('nav button').forEach((b,i)=>{
+  $$('nav button').forEach(b=>{const i=+b.dataset.cat;
     b.setAttribute('aria-pressed',i===cat);
-    b.querySelector('b').textContent=works.filter(w=>matches(w,i)).length;
+    b.querySelector('b').textContent=i===9?24:works.filter(w=>matches(w,i)).length;
   });
 }
 function photo(w,lazy=false){
@@ -35,10 +36,10 @@ function photo(w,lazy=false){
 }
 function draw(){
   const query=input.value.trim().toLowerCase();
-  items=works.filter(w=>matches(w,cat)&&query.split(/\s+/).every(word=>[w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
+  refreshEdition();items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&query.split(/\s+/).every(word=>[w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
   updateNav();
   $('#status').textContent=sections[cat][0]+'，'+items.length+' 幅作品';
-  gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>8)+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
+  gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>8)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
   empty.hidden=!!items.length;
   if(!items.length){
     $('#empty i').innerHTML=icon(query?'search':'bookmark');
@@ -47,7 +48,7 @@ function draw(){
   }
 }
 function choose(i){
-  cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
+  selected=0;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
   draw();window.scrollTo(0,0);nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
 }
 nav.onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.cat)};
@@ -75,12 +76,12 @@ function show(i){
  index=(i+items.length)%items.length;
  const w=items[index];
  $('#art').innerHTML=photo(w);
- $('#category').textContent=sections[w.cat][0]+'  /  '+w.series;
+ $('#category').textContent=(w.code||sections[w.cat][0])+'  /  '+w.series;
  $('#title').textContent=w.title;
  $('#caption').textContent=w.caption;
  $('#tags').textContent=w.tags.split(' ').map(s=>'#'+s).join(' ');
  $('#color').innerHTML=w.palette.split(' ').map(hex=>'<i style="background:#'+hex+'" title="#'+hex.toUpperCase()+'" aria-label="配色 #'+hex+'"></i>').join('');
- $('#note').textContent=w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
+ $('#note').textContent=editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
  $('#pos').textContent=(index+1)+' / '+items.length;
  $('#prev').hidden=$('#next').hidden=items.length<2;
  mark();
