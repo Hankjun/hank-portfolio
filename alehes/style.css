@@ -128,3 +128,5 @@ dialog p{margin:9px 0;line-height:1.7}
 #intro{padding:39px 25px 23px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.g8 .poster{top:16%;color:#f6f9fa}.f4 .poster{top:12%}.e5 .poster{top:20%;color:#493537}.h1 .poster{top:24%;color:#163855}.h9 .poster{top:17%;left:29%;width:68%}.h9 .poster strong{font-size:6.6cqw}
