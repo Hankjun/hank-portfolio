@@ -37,8 +37,13 @@ function photo(w,lazy=false){
 function draw(){
   const query=input.value.trim().toLowerCase();
   refreshEdition();
-  $('#product').hidden=cat!==10||!!query;
-  if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&query.split(/\s+/).every(word=>[w.product?'焕颜净润洁面膏 100g renewal hydrating cleanser':'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
+  $('#products').hidden=cat!==10;
+  for(const btn of skuButtons){
+    const key=btn.dataset.sku;
+    btn.setAttribute('aria-pressed',key===sku);
+    $('#'+key+'-card').hidden=cat!==10||!!query||sku!==key;
+  }
+  if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&(cat!==10||w.product===sku)&&query.split(/\s+/).every(word=>[w.product==='cream'?'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺':w.product?'001 焕颜净润洁面膏 100g renewal hydrating cleanser':'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
   updateNav();
   $('#status').textContent=sections[cat][0]+'，'+items.length+' 幅作品';
   gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>8)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
@@ -50,7 +55,7 @@ function draw(){
   }
 }
 function choose(i){
-  if(location.hash==='#cleanser'||i===10)history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#cleanser':''));
+  if(cat===10||i===10)history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:''));
   selected=0;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
   draw();window.scrollTo(0,0);nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
 }
@@ -100,6 +105,7 @@ $('#save').onclick=()=>{
  mark();updateNav();
 };
 detail.onclose=()=>{
+  if(jumpTo){sku=jumpTo;jumpTo=null;choose(10);return}
   const id=items[index].id;
   draw();const i=items.findIndex(w=>w.id===id);
   gallery.children[i<0?0:i]?.focus({preventScroll:true});
@@ -117,7 +123,12 @@ document.addEventListener('keydown',e=>{
 let x,y;
 $('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('#art').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index-Math.sign(dx))};
-$('#pack').onclick=()=>show(items.findIndex(w=>w.id==='j1'));
-$('#seeProduct').onclick=()=>{detail.close();choose(10)};
-if(location.hash==='#cleanser')cat=10;
+const skuButtons=$$('#products button');
+let sku='cream',jumpTo=null;
+for(const btn of skuButtons){
+ if(location.hash==='#'+btn.dataset.sku){sku=btn.dataset.sku;cat=10}
+ btn.onclick=()=>{sku=btn.dataset.sku;choose(10)};
+}
+$$('.pack').forEach(btn=>btn.onclick=()=>show(items.findIndex(w=>w.id===btn.dataset.image)));
+$('#seeProduct').onclick=()=>{jumpTo=items[index].product;detail.close()};
 draw();
