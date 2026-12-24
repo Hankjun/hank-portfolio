@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ALEHES 爱俐海斯品牌参谋 · 视觉档案</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="爱俐海斯品牌参谋。探索概念海报、产品静物、肌肤肖像、视觉元素、日常场景、东方美学与成分科学。">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="works.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside>
+<a class="logo" href="./" aria-label="爱俐海斯品牌参谋首页"><strong>ALEHES</strong><span>爱俐海斯<span class="bar"></span>品牌参谋</span></a>
+<div class="kicker">原型分类</div>
+<nav aria-label="原型分类" id="categories"></nav>
+<div class="aside-foot"><button id="about" data-icon="info">关于档案</button></div>
+<div class="wave" aria-hidden="true"></div>
+</aside>
+<main>
+<header>
+<div class="heading"><h1>视觉档案</h1><span>VISUAL ARCHIVE</span></div>
+<div class="tools">
+<button id="openSearch" aria-label="搜索作品" title="搜索作品" data-icon="search"></button>
+<form role="search" hidden><i data-icon="search"></i><input aria-label="搜索作品" placeholder="搜索作品、主题或色彩" maxlength="50" type="search" autocomplete="off"><button type="button" aria-label="关闭搜索" data-icon="close" id="clear"></button></form>
+<div class="layout" role="group" aria-label="图片布局">
+<button data-size="3" data-icon="grid" aria-label="标准网格" title="标准网格" aria-pressed="true"></button>
+<button data-size="2" data-icon="large" aria-label="大图网格" title="大图网格" aria-pressed="false"></button>
+</div>
+</div>
+</header>
+<div id="status" role="status" class="sr"></div>
+<section id="gallery" aria-label="作品图片流"></section>
+<div id="empty" hidden><i></i><h2></h2><p></p><button>浏览全部作品</button></div>
+<footer><span>ALEHES</span><button id="top">回到顶部</button></footer>
+</main>
+<dialog id="detail" aria-labelledby="title">
+<div class="slide">
+<div id="art"></div>
+<article>
+<div class="actions"><span id="category"></span><button aria-label="关闭作品" data-icon="close" class="close"></button></div>
+<div class="description"><h2 id="title"></h2><p id="caption"></p><div id="tags"></div>
+<div id="color"></div><div id="note"></div></div>
+<div class="controls">
+<button id="save"></button>
+<span id="pos"></span>
+<button id="prev" aria-label="上一张" title="上一张" data-icon="prev"></button>
+<button id="next" aria-label="下一张" title="下一张" data-icon="next"></button>
+</div>
+</article>
+</div>
+</dialog>
+<dialog id="intro" aria-labelledby="intro-title">
+<button class="close" data-icon="close" aria-label="关闭介绍"></button><div class="smallLogo">ALEHES</div>
+<h2 id="intro-title">爱俐海斯品牌参谋</h2>
+<p>这是一册为爱俐海斯编排的视觉档案。沿着「感知之美」「肌肤解码」「日常有光」三条线索，从肌肤的细微表情，看到一滴水里的光。</p>
+<p>图像由 AI 创作，用于品牌视觉提案。产品外观与植物、成分图均为概念示意，实际包装与配方请以正式产品资料为准。</p>
+<p class="small">收藏保存在当前浏览器中。</p>
+</dialog>
+</body></html>
