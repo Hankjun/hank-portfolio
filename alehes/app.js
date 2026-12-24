@@ -55,7 +55,7 @@ function draw(){
   }
 }
 function choose(i,section=0){
-  if(cat===10||i===10){try{history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:''))}catch(err){}}
+  if(cat===10||i===10||location.hash){try{history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:'#archive'))}catch(err){}}
   selected=section;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
   draw();$('#archive').scrollIntoView({block:'start'});nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'auto',block:'nearest',inline:'nearest'});
 }
@@ -118,7 +118,7 @@ $$('dialog').forEach(d=>{
 });
 document.addEventListener('keydown',e=>{
  if(detail.open){if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
- else if(!$('#intro').open&&e.key==='/'&&document.activeElement!==input){e.preventDefault();$('#openSearch').click()}
+ else if(!$('#intro').open&&e.key==='/'&&!e.target.matches('input,textarea,select')&&!$('dialog[open]')){e.preventDefault();$('#openSearch').click()}
 });
 let x,y;
 $('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
@@ -296,7 +296,7 @@ function resize(){
  frame();
 }
 function change(i,manual){
- scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);
+ scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);const destination=$('#at-entrance');destination.href=['#atlas','#touch','#jiangnan'][i];destination.textContent=['翻阅肌肤感知图鉴 ↓','对照六款质地 ↓','读江南四季 ↓'][i];
  phases.forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
  $('#folioNo').textContent='0'+(i+1);
  $('#folioEn').textContent=editions[i][1];
@@ -369,4 +369,143 @@ if(reduce.addEventListener)reduce.addEventListener('change',()=>{paused=reduce.m
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!paint&&!canvas.hidden)init();playback()}).observe(root);
 else init();
 playback();
+})();
+
+;(function(){
+const chapters=[
+['水的形态','水珠消失之后','g3','essence',
+'水从眉骨滑下，停在睫毛尖上。毛巾轻轻一碰，水珠不见了，脸上还留着一点凉。我们说的「水润」，指的是哪一个瞬间？',
+'把刚涂开的湿润和过一会儿的肤感分开记。精华水资料列出了透明质酸钠和银耳多糖。仅看这两个名字，无法知道那份湿润在你脸上会停留多久。',
+'今天，凉意过去后，两颊摸起来怎样？',['a8','b3','e7']],
+['触感的语言','滑、软，还是有一点黏','c3','hand',
+'挤一小点手霜在手背，另一只手慢慢推开。有时我们说它「润」，朋友却说「厚」。两个人可能说的是同一次触碰里的不同片刻。',
+'试着用三个动作描述这款手霜。刚挤出来时看它怎样停住，推开时感受阻力，最后再摸一摸纸页。香气和触感也可以分开说。',
+'握住杯子时，手心和手背的感觉一样吗？',['c6','b6','i7']],
+['肌肤的边界','洗完脸的那一刻','j9','cleanser',
+'早上洗完脸，毛巾刚放下，嘴角一动，脸颊也跟着有些紧。这样小的感觉，常常比一句「我是干皮」更容易说清。',
+'把水温、清洁时长和紧绷的位置记在一起。洁面膏在掌心加水揉开，冲洗后再感受脸颊和额头。一次紧绷不足以判断肌肤屏障状态。',
+'只用一句话，说说刚才哪里最先有了感觉。',['a2','i5','d9']],
+['光的尺度','窗边和镜前的两张脸','e2','mask',
+'电梯镜里有一小片亮光，走到窗边，亮光又换了地方。同一张脸，在一天里经过许多盏灯。',
+'拿一片湿润的膜布对着窗户，再平放到掌心，纤维和水光的清晰度也会变化。比较使用前后的照片时，先让时间、光线和角度尽量一致。',
+'闭上眼，刚才那一片亮光还有对应的触感吗？',['d6','a7','c1']],
+['时间的纹理','把笑过的痕迹留下','a9','cream',
+'昨晚笑得很久，今天翻照片，先看到眼角弯起的几道细线。再往画面旁边看，是一起笑的人。',
+'打开白罐，霜尖缓慢地落回去。今晚能观察的，是奶冻质地如何推开、停在皮肤上。至于抗皱表现，一次涂抹的手感和一张照片都回答不了。',
+'把今晚的感受和希望长期看到的变化分成两行。',['g7','a4','b2']],
+['植物的智慧','读懂石斛与银耳','d2','mask',
+'从石斛青绿的茎，读到银耳半透明的褶皱。它们在照片里以形状相遇，在包装背面以不同的名字出现。',
+'石斛是植物，银耳属于真菌。焕颜面膜资料写着「铁皮石斛茎提取物」「银耳多糖」，沁润柔肤面膜则列出「银耳提取物」。这两个银耳原料名不能直接画等号。',
+'找一找精华水和焕颜面膜，标签上还有哪些相同的字？',['d2','d1','i4']],
+['身体的四季','从风里走进房间','i9','soothing',
+'从湖边回家，解开围巾，脸颊还记得刚才的风。屋里窗玻璃起了雾，身体也慢慢暖起来。',
+'把季节写得具体些。今天在室外待了多久，室内有没有开暖气？如果今晚用沁润柔肤面膜，按产品说明静敷 10 至 20 分钟，取下后再留意两颊。',
+'同样是冬天，今天和昨天有什么不同？',['i9','i8','f3']],
+['自己的尺度','给洗手台留一点空','c9','essence',
+'出门前，洗手台上摆着好几瓶。伸手去拿最熟悉的那一瓶时，忽然想起，昨天晚上真正喜欢的是轻轻按在脸上的那几秒。',
+'先说清想得到的感受，再回头看手上的东西。可以在喜欢的步骤旁写下原因，也可以给暂时说不清的那一步留个空白。',
+'明天早上，你最想为哪一步多留一分钟？',['c9','i6','h8']]
+];
+const products={
+ essence:['精华水','n2','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
+ cream:['修护面霜','k3','50 g','奶冻状','从罐里挑起，再用指腹抹开。霜尖怎样落下，推到哪一步开始变薄？','山茶籽油、石斛多糖、银耳多糖',4],
+ mask:['焕颜面膜','p4','28 mL × 5 片','轻薄膜布','展开时留意膜布的薄厚。贴到鼻翼和下巴时，哪里需要再抚平一次？','二裂酵母发酵产物溶胞产物、银耳多糖',5],
+ soothing:['沁润柔肤面膜','q7','28 mL / 片','浸润膜布','贴上时先感到凉，还是先觉到湿？静敷 10 至 20 分钟取下，留意精华液的余量。','银耳提取物、海藻糖、尿囊素',6],
+ cleanser:['洁面膏','j6','100 g','膏体起泡','加水揉开，观察泡沫的疏密。冲洗后，嘴角和额头的感觉有什么不同？','甘油、银耳多糖、铁皮石斛茎提取物',2],
+ hand:['柔润手霜','m4','40 g','带淡香的霜体','在手背上推开，再活动一下指节。先记下触感，再单独描述那一缕香气。','乳木果油、铁皮石斛茎提取物、银耳多糖',1]
+};
+const seasons=[
+['春','蠡园','雨停在袖口','m9','春雨刚停，穿过月洞门，伞尖还在往下滴水。回家后把湿外套挂好，洗过手，才闻到袖口没散尽的花香。','在手背慢慢推开一小点手霜。今天的气味，会让你记起谁？','hand',1,'送一支花鸟手霜，附一行字','等下一个晴天，我们再去湖边走走。'],
+['夏','太湖','荷叶上的一滴水','a3','坐在湖边的树荫里，看一滴水在荷叶上走走停停。进了空调房，脸上的汗很快干了。','把精华水轻轻按开。过一会儿，再看看最初的清凉留下了什么。','essence',0,'给一起看荷花的人','把湖上的一阵风，留给你忙碌的早晨。'],
+['秋','南长街','沿着水巷回家','h5','河面把灯光折成一小段一小段。走过石桥，风从领口钻进来。到家时，书里还夹着昨天那片叶子。','今晚如果敷一片面膜，就放下手机，给自己留一段安静的时间。','soothing',6,'挑一片花色面膜，夹进信里','河边的灯亮了，今晚早点歇一歇。'],
+['冬','惠山','窗上有一层薄雾','i9','从山脚回到屋里，眼镜蒙上一层雾。摘下眼镜，捧着热茶，掌心比脸颊更早暖起来。','睡前旋开面霜，留意指腹下的阻力。两边脸颊，需要一样多吗？','cream',4,'给远方的朋友','天短了，愿你有一盏灯，有一个从容的夜晚。']
+];
+const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp',name=k=>$('#'+k+'-card h2').textContent;
+const reader=$('#at-reader'),cover=$('#at-cover'),rows=$('#at-list');
+let active=0,origin='';
+function url(hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch(err){}}
+function jump(id){url('#'+id);$('#'+id).scrollIntoView({block:'start'})}
+function preview(i){
+ active=i;
+ [...rows.children].forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));
+ const a=chapters[i],pic=cover.querySelector('img');
+ pic.src=img(a[2]);pic.alt=a[1];cover.querySelector('b').textContent=a[0];cover.querySelector('small').textContent=n(i)+'　/　08';
+}
+function link(k){return '<button class="at-link" data-go="'+k+'">'+name(k)+'　↗</button>'}
+function read(i){
+ if(!reader.open)origin=/^#chapter-/.test(location.hash)?'#atlas':location.hash;
+ preview(i);
+ const [title,subtitle,pic,key,story,study,question,books]=chapters[i],next=(i+1)%8;
+ $('#at-page').innerHTML='<img src="'+img(pic)+'" alt="'+subtitle+'"><div class="at-copy"><div class="at-eyebrow">感知图鉴　 /　 '+n(i)+' —— 08</div><h2 id="at-heading">'+title+'</h2><h3>'+subtitle+'</h3><p>'+story+'</p><p>'+study+'</p><blockquote>'+question+'</blockquote>'+link(key)+'<div class="at-more">延伸阅读 · 品牌型录</div>'+books.map(id=>'<button class="at-book" data-book="'+id+'">'+catalog.find(w=>w.id===id).title+' <span>↗</span></button>').join('')+'<div class="at-next"><button data-out>合上图鉴</button><button data-chapter="'+next+'">'+(next?'下一章':'回到首章')+'　'+chapters[next][0]+' →</button></div></div>';
+ url('#chapter-'+(i+1));
+ if(!reader.open)reader.showModal();
+ reader.scrollTop=0;reader.querySelector('.close').focus({preventScroll:true});
+}
+reader.onclose=()=>{if(/^#chapter-/.test(location.hash))url(origin||'#atlas')};
+chapters.forEach((a,i)=>{
+ const b=document.createElement('button');b.dataset.chapter=i;b.innerHTML='<small>'+n(i)+'</small><strong>'+a[0]+'</strong><span>'+a[1]+'</span><i>↗</i>';
+ b.onfocus=()=>preview(i);b.onmouseenter=()=>preview(i);rows.appendChild(b);
+});
+preview(0);cover.onclick=()=>read(active);
+function route(){
+ const m=location.hash.match(/^#chapter-([1-8])$/);
+ if(m){if(!reader.open)$('#atlas').scrollIntoView();read(+m[1]-1)}
+ else if(reader.open)reader.close();
+}
+window.addEventListener('hashchange',route);
+const pair=['essence','cream'],note=$('#at-note'),status=$('#at-status'),drafts=new Map();
+const noteKey=()=> 'alehes.notes.'+pair.slice().sort().join('.');
+note.oninput=()=>{drafts.set(noteKey(),note.value);status.textContent='尚未保存'};
+$('#at-save').onclick=()=>{
+ if(!note.value.trim()){status.textContent='请写下感受再保存';return}
+ try{localStorage.setItem(noteKey(),note.value);drafts.delete(noteKey());status.textContent='已保存在本机'}catch(err){status.textContent='设备不支持保存，请自行复制'}
+};
+$('#at-delete').onclick=()=>{
+ try{localStorage.removeItem(noteKey());status.textContent='已清空'}catch(err){status.textContent='无法访问本机存储'}
+ drafts.delete(noteKey());note.value='';
+};
+function compare(a,b){
+ pair[0]=a;pair[1]=b;
+ $$('#at-pairs button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.pair.split(',').every(k=>pair.includes(k))));
+ [...$('#at-duo').children].forEach((box,j)=>{
+ const key=pair[j],[short,pic,size,type,feel,ingredients,chapter]=products[key];
+ box.innerHTML='<select aria-label="选择第'+(j+1)+'款产品">'+Object.keys(products).map(k=>'<option value="'+k+'" '+(k===key?'selected':'')+'>'+products[k][0]+'</option>').join('')+'</select><img loading="lazy" src="'+img(pic)+'" alt="'+short+'质地概念影像"><div class="at-pad"><small>'+size+'</small><h3>'+type+'</h3><p>'+feel+'</p><div class="at-ingredients">成分摘录<br>'+ingredients+'</div>'+link(key)+'<button class="at-related" data-chapter="'+chapter+'">'+chapters[chapter][0]+' ↗</button></div>';
+ box.querySelector('select').onchange=e=>{
+ const x=e.target.value,other=x===pair[1-j]?key:pair[1-j];
+ if(j)compare(other,x);else compare(x,other);
+ box.querySelector('select').focus({preventScroll:true});
+ };
+ });
+ $('#at-context').textContent=pair.map(k=>products[k][0]).join('　×　');
+ status.textContent=drafts.has(noteKey())?'尚未保存':'';
+ try{note.value=drafts.has(noteKey())?drafts.get(noteKey()):localStorage.getItem(noteKey())||''}catch(err){note.value=drafts.get(noteKey())||''}
+}
+compare(...pair);
+for(const [k,p] of Object.entries(products)){
+ $('#'+k+'-card .spec').insertAdjacentHTML('beforeend','<div class="at-trail"><button data-chapter="'+p[6]+'">图鉴 · '+chapters[p[6]][0]+' ↗</button><button data-compare="'+k+'">对照质地 ↑</button></div>');
+}
+function season(i){
+ const [s,place,title,pic,story,action,k,ch,idea,card]=seasons[i];
+ [...$('#at-seasons').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('#at-land').src=img(pic);$('#at-land').alt=s+'日意象 · '+title;
+ $('#at-letter').innerHTML='<div class="at-eyebrow">'+s+'　 /　 无锡 · '+place+'</div><h3>'+title+'</h3><p>'+story+'</p><p>'+action+'</p>'+link(k)+'<button class="at-related" data-chapter="'+ch+'">读「'+chapters[ch][0]+'」 ↗</button><details><summary>赠礼灵感　 /　 '+idea+'</summary><blockquote>'+card+'</blockquote><button class="at-link" id="at-copycard">复制寄语</button></details>';
+ $('#at-copycard').onclick=async e=>{
+ const b=e.currentTarget;
+ try{await navigator.clipboard.writeText(card);b.textContent='已复制'}catch(err){const r=document.createRange();r.selectNodeContents($('#at-letter blockquote'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='已选中，请手动复制'}
+ };
+}
+seasons.forEach(([s,place],i)=>{const b=document.createElement('button');b.innerHTML=s+'<span>　'+place+'</span>';b.onclick=()=>season(i);$('#at-seasons').appendChild(b)});
+season(Math.floor(((new Date().getMonth()+10)%12)/3));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if('chapter' in d)read(+d.chapter);
+ if('out' in d)reader.close();
+ if(d.go){if(reader.open)reader.close();sku=d.go;choose(10)}
+ if(d.book){reader.close();choose(9);show(items.findIndex(w=>w.id===d.book))}
+ if(d.pair)compare(...d.pair.split(','));
+ if(d.compare){compare(d.compare,({essence:'cream',cream:'essence',mask:'soothing',soothing:'mask',hand:'cleanser',cleanser:'hand'})[d.compare]);jump('touch')}
+ if(d.senses){$('#compass').close();jump(d.senses)}
+});
+route();
 })();
