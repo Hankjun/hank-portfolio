@@ -112,3 +112,16 @@ function refreshEdition(){
  (selected>0&&selected<4?'<div class="chips">'+editions[selected-1][2].split(' ').map(h=>'<span><i style="background:#'+h+'"></i>#'+h.toUpperCase()+'</span>').join('')+'</div>':'');
 }
 editionBar.onclick=e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.filter;input.value='';draw()}};
+
+sections.push(['产品档案','bottle']);
+works.unshift(...[
+ ['j2','一池水光','水波 蒂芙尼蓝 水珠','阳光穿过浅水，白色软管斜靠在一道波纹上。','00b6b9 006e78 f0f6fb'],
+ ['j1','焕颜净润洁面膏','包装复刻 正面 100g','白色软管与外盒并置。银灰色品牌字下方，以蓝绿色标明中英文品名。','ffffff 52bbbb a8abad'],
+ ['j6','细沫之间','泡沫 微距 质地','贴近管身，看水珠和细泡在光里留下大小不同的圆。','eaf9fa 91dbdd ffffff'],
+ ['j3','石斛花开','铁皮石斛 茎提取物 植物','从配方中的铁皮石斛茎提取物出发，把带露的茎节与白花放在管身一侧。','354420 91ae45 f3f3e9'],
+ ['j8','日出之前','珊瑚粉 晨光 静物','一抹暖桃色衬出白色管身，也让那几行蓝绿色小字更清晰。','ffad92 ffe0c4 faf7f5'],
+ ['j5','银耳如雪','银耳多糖 银耳提取物 成分','银耳的半透明褶皱在淡紫色底面上舒展开，水珠停在边缘。','d3cbe5 f2dfc8 fbfafa'],
+ ['j4','晨间盥洗','毛巾 洗手台 日常','窗边的日光先照到毛巾的绒圈，再慢慢移向水池。','dbc8b2 fffaf4 b7a08c'],
+ ['j7','青透切面','玻璃 外盒 折射','隔着蓝绿色玻璃看包装，外盒上的横线与玻璃边缘相呼应。','36bfc4 c0f4f1 f5ffff'],
+ ['j9','掌心起泡','双手 洁面 使用方法','取适量洁面膏，在湿润的掌心揉开。轻轻画圈清洁面部，最后用清水洗净。','efc5ab f8f3ef c0e5e0']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'cleanser',series:'焕颜净润洁面膏'})));

@@ -144,3 +144,16 @@ dialog p{margin:9px 0;line-height:1.7}
 #editions:not([hidden])+#gallery .overlay{display:none}
 @media(min-width:761px) and (max-height:910px){nav button{height:42px}nav{gap:3px}.kicker{margin-top:28px}.aside-foot{padding:15px 0}}
 @media(max-width:760px){.filterRow{gap:5px}.filterRow button{padding:5px 9px}.chips{gap:9px}.legend{font-size:.875rem;gap:4px}}
+
+#product{display:grid;grid-template-columns:46% 1fr;align-items:center;background:#f3f9f8;margin-bottom:clamp(14px,2vw,32px);border:1px solid #edf3f2}
+#pack{background:white;align-self:stretch;cursor:zoom-in}
+#pack img{width:100%;max-width:490px;display:block}
+.spec{padding:clamp(22px,3vw,60px);font-size:14px;line-height:1.9}
+.spec small,.spec h2+div{font:11px/1.6 Arial,sans-serif;letter-spacing:.16em;color:var(--accent)}
+.spec h2{font-size:clamp(24px,2.5vw,44px);letter-spacing:.06em;margin-top:10px}
+.spec p{margin:1.4em 0;max-width:29em}
+.spec details{border-top:1px solid #d9e5e2;color:#536461;padding-bottom:9px}
+.spec summary{padding-top:9px;cursor:pointer;color:var(--ink)}
+.spec .disclaimer{font-size:12px;color:#607573;margin-top:12px}
+#seeProduct{color:var(--accent);font-size:14px;margin-top:10px}
+@media(max-width:700px){#product{grid-template-columns:1fr}#pack img{width:70vw;max-width:300px}.spec{padding:20px}}

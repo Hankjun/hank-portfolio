@@ -21,9 +21,9 @@ $('.wave').innerHTML='<svg viewBox="0 0 280 164" fill="none" stroke="#7ecfc4" st
 let cat=0,items=[],index=0,favorites=new Set();
 try{favorites=new Set(JSON.parse(localStorage.getItem('alehes.saved')||'[]'))}catch{}
 const gallery=$('#gallery'),nav=$('nav'),detail=$('#detail'),empty=$('#empty'),input=$('input'),form=$('form');
-function matches(w,i){return i===0||i===w.cat||(i===8&&favorites.has(w.id))}
+function matches(w,i){return i===0||(i===10&&w.product)||i===w.cat||(i===8&&favorites.has(w.id))}
 nav.innerHTML=sections.map(([label,symbol],i)=>(i===8?'<div class="rule"></div>':'')+'<button data-cat="'+i+'">'+icon(symbol)+label+'<b></b></button>').join('');
-nav.insertBefore(nav.lastElementChild,nav.children[1]);
+for(const n of [9,10])nav.insertBefore(nav.querySelector('[data-cat="'+n+'"]'),nav.children[1]);
 function updateNav(){
   $$('nav button').forEach(b=>{const i=+b.dataset.cat;
     b.setAttribute('aria-pressed',i===cat);
@@ -36,7 +36,9 @@ function photo(w,lazy=false){
 }
 function draw(){
   const query=input.value.trim().toLowerCase();
-  refreshEdition();items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&query.split(/\s+/).every(word=>[w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
+  refreshEdition();
+  $('#product').hidden=cat!==10||!!query;
+  if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&query.split(/\s+/).every(word=>[w.product?'焕颜净润洁面膏 100g renewal hydrating cleanser':'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
   updateNav();
   $('#status').textContent=sections[cat][0]+'，'+items.length+' 幅作品';
   gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>8)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
@@ -48,6 +50,7 @@ function draw(){
   }
 }
 function choose(i){
+  if(location.hash==='#cleanser'||i===10)history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#cleanser':''));
   selected=0;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
   draw();window.scrollTo(0,0);nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
 }
@@ -81,7 +84,8 @@ function show(i){
  $('#caption').textContent=w.caption;
  $('#tags').textContent=w.tags.split(' ').map(s=>'#'+s).join(' ');
  $('#color').innerHTML=w.palette.split(' ').map(hex=>'<i style="background:#'+hex+'" title="#'+hex.toUpperCase()+'" aria-label="配色 #'+hex+'"></i>').join('');
- $('#note').textContent=editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
+ $('#seeProduct').hidden=!w.product||cat===10;
+ $('#note').textContent=w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
  $('#pos').textContent=(index+1)+' / '+items.length;
  $('#prev').hidden=$('#next').hidden=items.length<2;
  mark();
@@ -113,4 +117,7 @@ document.addEventListener('keydown',e=>{
 let x,y;
 $('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('#art').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index-Math.sign(dx))};
+$('#pack').onclick=()=>show(items.findIndex(w=>w.id==='j1'));
+$('#seeProduct').onclick=()=>{detail.close();choose(10)};
+if(location.hash==='#cleanser')cat=10;
 draw();
