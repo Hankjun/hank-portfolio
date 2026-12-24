@@ -7,10 +7,180 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="爱俐海斯品牌参谋。探索概念海报、产品静物、肌肤肖像、视觉元素、日常场景、东方美学与成分科学。">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=soothing134">
-<script src="works.js?v=soothing134" defer></script>
-<script src="app.js?v=soothing134" defer></script>
-</head>
+<style>*{box-sizing:border-box}
+:root{--ink:#1f292a;--faded:#727f7e;--line:#e7ebea;--accent:#117e78;--paper:#fff;--rail:clamp(234px,19.1vw,300px);--edge:clamp(24px,2.6vw,54px);--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--roman:"Baskerville","Times New Roman",serif}
+body{margin:0;font:1rem/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:white;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:color .18s,background-color .18s}
+a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #21a39d;outline-offset:2px}
+[hidden]{display:none!important}svg{width:22px;height:22px;display:block;flex:none}i{display:inline-block;font-style:normal}
+h1,h2,p{margin:0}h1,h2{font-family:var(--song);font-weight:500}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:36px clamp(18px,1.66vw,32px) 0;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fcfdfc;overflow:auto;isolation:isolate;scrollbar-width:none}
+.logo{width:max-content;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 0 6%;line-height:1.3}
+.logo strong,.smallLogo{font:400 clamp(34px,2.8vw,46px)/1.1 var(--roman);letter-spacing:.079em}
+.logo>span{font-size:.875rem;display:flex;align-items:center;letter-spacing:.16em;font-weight:400}
+.bar{height:12px;width:1px;background:#8e9796;margin:0 11px 0 9px}
+.kicker{font-size:.8125rem;color:#798583;letter-spacing:.14em;margin:clamp(32px,6.1vh,74px) 0 14px 7%}
+nav{display:flex;flex-direction:column;gap:clamp(3px,.68vh,9px)}
+nav button,.aside-foot button{justify-content:flex-start;gap:15px;padding:0 7%;height:clamp(44px,5.5vh,55px);font-size:.95rem;letter-spacing:.075em;border-radius:8px;white-space:nowrap;color:#394441}
+nav button svg,.aside-foot svg{width:21px;height:21px}
+nav button b{font:400 .8125rem/1.4 Arial,sans-serif;letter-spacing:.015em;margin-left:auto;color:#87908f}
+nav button[aria-pressed=true]{color:#087c74;background:#dff5f2;font-weight:500}
+nav button[aria-pressed=true] b{color:var(--accent);font-weight:500}
+nav .rule{margin:clamp(10px,1.6vh,22px) 6%;height:1px;background:#e2e8e7}
+.aside-foot{margin-top:auto;padding:30px 0 30px;position:relative}
+.aside-foot button{font-size:.875rem;gap:13px;color:#51605f}
+.aside-foot svg{width:18px;height:18px}
+.wave{position:absolute;bottom:0;left:0;width:100%;z-index:-1;overflow:hidden;pointer-events:none}
+.wave svg{width:100%;height:auto}
+main{margin-left:var(--rail);padding:0 var(--edge) 0}
+header{height:clamp(90px,7.4vw,116px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.heading,.tools,.layout,form{display:flex;align-items:center}
+.heading{gap:18px;align-items:baseline}
+h1{font-size:clamp(1.625rem,2vw,2.125rem);letter-spacing:.105em;white-space:nowrap;line-height:1.4}
+.heading span{color:#788080;font:400 .75rem/1.3 Arial,sans-serif;letter-spacing:.18em}
+.tools button,.controls button,.actions button,.close{height:40px;width:40px;border-radius:50%}
+.tools{gap:15px}
+.layout{gap:5px;position:relative;padding-left:16px}
+.layout:before{content:'';width:1px;height:19px;position:absolute;left:0;background:#dce2e1}
+.layout button{color:#a4adac}
+.layout button[aria-pressed=true]{color:var(--accent)}
+form{gap:10px;border-bottom:1px solid #a5bfbc}
+form svg{width:18px}
+input{font-size:.9375rem;background:none;border:none;width:190px;padding:0;outline:none}
+input::-webkit-search-cancel-button{display:none}
+#gallery{display:grid;grid-template-columns:repeat(var(--columns,3),minmax(0,1fr));gap:clamp(8px,.95vw,19px)}
+.tile,.photo{display:block;aspect-ratio:1;position:relative;overflow:hidden;width:100%}
+.tile{border-radius:3px;text-align:left}
+.photo{container-type:inline-size;background:#f2f4f2}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.poster{display:flex;position:absolute;top:14%;width:100%;align-items:center;flex-direction:column;gap:2.2cqw;text-align:center;color:#23474c;line-height:1.25}
+.poster strong{font:400 7.6cqw/1.4 var(--song);letter-spacing:.24em;padding-left:.24em}
+.poster small{font:400 2.6cqw Arial;letter-spacing:.28em;padding-left:.28em}
+.poster em{font:400 3.7cqw var(--roman);letter-spacing:.18em;margin-top:2cqw}
+.c6 .poster,.b9 .poster,.a8 .poster{top:38%}
+.a8 .poster,.c9 .poster{color:white;text-shadow:0 1px 7px #173b4877}
+.c9 .poster{top:71%}
+.overlay{opacity:0;transition:opacity .22s;position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(transparent,#12211e75);color:#fff;padding:16% 6% 5%;font-size:.95rem;letter-spacing:.08em}
+.overlay svg{width:17px;height:17px}
+.saved{position:absolute;right:5%;top:5%;color:#fff;filter:drop-shadow(0 1px 3px #16312e70)}
+.saved svg,#save.active svg{fill:currentColor}
+footer{display:flex;align-items:center;justify-content:space-between;padding:35px 0;color:#657373;font-size:.875rem}
+footer span{letter-spacing:.15em;font-family:var(--roman)}
+#empty{text-align:center;padding:15vh 0}
+#empty svg{width:36px;height:36px;margin-bottom:14px;color:var(--accent)}
+#empty p{color:#707b7a;margin:10px 0 25px}
+#empty button,#save{font-size:.875rem;border-radius:30px;border:1px solid #c9d4d1;padding:8px 20px}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;border-radius:8px;color:inherit;max-height:92dvh;max-width:94vw}
+dialog::backdrop{background:#0f201fb3;backdrop-filter:blur(6px)}
+.slide{display:grid;grid-template-columns:min(54vw,80vh,700px) clamp(330px,30vw,450px)}
+#art{align-self:center;touch-action:pan-y}
+article{display:flex;flex-direction:column;padding:22px clamp(24px,2vw,40px);justify-content:space-between;gap:24px}
+.actions,.controls{display:flex;align-items:center;gap:4px}
+.actions{justify-content:space-between;color:#586b69;font-size:.875rem;letter-spacing:.06em}
+.close,#next{margin-right:-10px}
+h2{font-size:1.7rem;letter-spacing:.06em;line-height:1.5}
+dialog p{line-height:1.95;color:#4d5c59;margin:16px 0}
+#tags{font-size:.875rem;color:var(--accent);word-spacing:7px}
+#color{display:flex;align-items:center;margin:26px 0 14px;gap:8px}
+#color i{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px #0000000c inset}
+#note,.small{color:#717e7c;font-size:.8125rem}
+.controls{border-top:1px solid var(--line);padding-top:16px}
+#save{gap:8px;width:auto;padding:0 16px}
+#save.active{color:var(--accent);border-color:#8ac7bf}
+#save svg{width:17px;height:17px}
+#pos{margin-left:auto;font-size:.8125rem;color:#627574;font-variant-numeric:tabular-nums}
+#intro{width:510px;padding:48px 40px 32px}
+#intro .close{position:absolute;right:25px;top:15px}
+.smallLogo{font-size:1.125rem;color:var(--accent);margin-bottom:12px;letter-spacing:.14em}
+@media(hover:hover){
+nav button:hover,.tools button:hover,.close:hover,.controls button:hover,.aside-foot button:hover{background:#eef7f5;color:var(--accent)}
+.tile:hover img{transform:scale(1.035)}
+.tile:hover .overlay,.tile:focus-visible .overlay{opacity:1}
+}
+@media(max-height:790px){.wave{display:none}.aside-foot{padding:14px 0}aside{padding-top:26px}.kicker{margin-top:28px}nav{gap:3px}nav button{height:42px}}
+@media(max-width:1030px){:root{--rail:206px;--edge:20px}.logo strong{font-size:31px}.logo>span{font-size:.8125rem}.heading span{display:none}.slide{grid-template-columns:min(51vw,75vh) 320px}article{padding:15px 21px;gap:16px}}
+@media(max-width:760px){
+aside{width:100%;position:relative;display:block;border:none;padding:22px 0 0;background:white;overflow:visible}
+.wave,.kicker,.bar,.aside-foot button{display:none}
+.logo{margin-left:18px;flex-direction:row;gap:12px}
+.logo strong{font-size:25px}.logo>span{letter-spacing:.06em;font-size:.75rem}.bar{display:inline-block;margin:0 6px;height:10px}
+.aside-foot{padding:0;position:absolute;top:16px;right:12px}
+.aside-foot button{display:block;font-size:0;padding:10px;width:38px;height:38px}
+nav{margin-top:21px;flex-direction:row;gap:5px;overflow:auto;padding:0 14px 16px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav button{height:36px;padding:0 12px;gap:6px;border-radius:6px;font-size:.875rem;letter-spacing:.02em}
+nav button svg{height:17px;width:17px}
+nav button b,.rule{display:none}
+main{margin:0;padding:0 10px}
+header{height:68px;padding:0 2px 0 6px}
+h1{font-size:1.25rem}
+.tools{gap:7px}.tools button{width:35px}.layout{gap:2px;padding-left:7px}
+.tools svg{width:19px;height:19px}
+header:has(form:not([hidden])) .heading{display:none}
+header:has(form:not([hidden])) .tools,form{flex:1;min-width:0}
+input{min-width:0;flex:1;font-size:1rem}
+#gallery{grid-template-columns:repeat(var(--mobile,2),minmax(0,1fr));gap:6px}
+.tile{border-radius:2px}.overlay{display:none}
+footer{padding:24px 8px}
+.slide{display:flex;flex-direction:column;max-width:min(92vw,500px)}
+#art{width:100%}article{gap:12px;padding:14px 20px 20px}
+.actions .close{position:absolute;right:21px;top:10px;background:#fffdfbe8}
+.actions .close svg{width:19px}
+dialog h2{font-size:1.45rem}
+dialog p{margin:9px 0;line-height:1.7}
+#color{margin:15px 0 9px}#color i{width:22px;height:22px}
+.controls{position:sticky;bottom:0;background:#fff;padding:10px 0;order:-1;border:none;border-bottom:1px solid var(--line)}
+#intro{padding:39px 25px 23px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.g8 .poster{top:16%;color:#f6f9fa}.f4 .poster{top:12%}.e5 .poster{top:20%;color:#493537}.h1 .poster{top:24%;color:#163855}.h9 .poster{top:17%;left:29%;width:68%}.h9 .poster strong{font-size:6.6cqw}
+
+.i1 .poster,.i2 .poster,.i3 .poster{top:6%;gap:1.2cqw;color:#173c3e}
+.i1 em,.i2 em,.i3 em{margin:0;font-size:3cqw}
+.filterRow,.chips,.chips span,.legend{display:flex;align-items:center}
+.filterRow{gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filterRow button{padding:6px 12px;border:1px solid #dae5e2;border-radius:20px;font-size:.875rem}
+.filterRow button[aria-pressed=true]{background:#174c49;color:white}
+.chips{gap:18px;margin-bottom:20px;font:13px Arial;color:#425654}.chips span{gap:5px}.chips i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+#editions:not([hidden])+#gallery .tile{aspect-ratio:auto;align-self:start}
+.legend{padding:12px 0 16px;gap:9px;align-items:baseline;font-size:.95rem;line-height:1.6}
+.legend b{font:13px Arial;color:#117e78}
+#editions:not([hidden])+#gallery .overlay{display:none}
+@media(min-width:761px) and (max-height:910px){nav button{height:42px}nav{gap:3px}.kicker{margin-top:28px}.aside-foot{padding:15px 0}}
+@media(max-width:760px){.filterRow{gap:5px}.filterRow button{padding:5px 9px}.chips{gap:9px}.legend{font-size:.875rem;gap:4px}}
+
+.product{display:grid;grid-template-columns:46% 1fr;align-items:center;background:#f3f9f8;margin-bottom:clamp(14px,2vw,32px);border:1px solid #edf3f2}
+.pack{background:white;align-self:stretch;cursor:zoom-in}
+.pack img{width:100%;max-width:490px;display:block}
+.spec{padding:clamp(22px,3vw,60px);font-size:14px;line-height:1.9}
+.spec small,.spec h2+div{font:11px/1.6 Arial,sans-serif;letter-spacing:.16em;color:var(--accent)}
+.spec h2{font-size:clamp(24px,2.5vw,44px);letter-spacing:.06em;margin-top:10px}
+.spec p{margin:1.4em 0;max-width:29em}
+.spec details{border-top:1px solid #d9e5e2;color:#536461;padding-bottom:9px}
+.spec summary{padding-top:9px;cursor:pointer;color:var(--ink)}
+.spec .disclaimer{font-size:12px;color:#607573;margin-top:12px}
+#seeProduct{color:var(--accent);font-size:14px;margin-top:10px}
+@media(max-width:700px){.product{grid-template-columns:1fr}.pack img{width:70vw;max-width:300px}.spec{padding:20px}}
+
+#products button{letter-spacing:.03em}@media(max-width:420px){#products button{font-size:12px;letter-spacing:0;padding:7px}}
+
+#hand-card{background:#f0faf7}#hand-card .spec small{color:#08736d}@media(max-width:680px){#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#products button{white-space:pre-line;line-height:1.6;border-radius:8px;padding:7px 2px;font-size:clamp(11px,2.85vw,13px);word-break:keep-all}#products button::first-line{font-size:10px}}
+#products button{gap:6px}@media(max-width:680px){#products button{gap:6px;font-size:clamp(11px,3vw,14px)}#products button span{font-size:10px;letter-spacing:.1em}}
+
+#essence-card{background:linear-gradient(145deg,#fbfcfd,#e9f7fa)}#essence-card .spec small{color:#126975}
+
+#mask-card{background:#eff9f9}#products button{font-variant-numeric:tabular-nums}@media(max-width:680px){#products button:last-child:nth-child(odd){grid-column:1/-1}}
+
+#soothing-card{background:#faf6f1}#soothing-card .spec small,#soothing-card .spec h2+div{color:#825e2b}#soothing-card details{border-color:#e4dacc}@media(min-width:681px) and (max-width:1380px){#products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#products button{padding:7px 3px;font-size:13px}}
+.tile .q6 img{object-position:60% center}.tile .q7 img{object-position:27% center}.tile .q8 img{object-position:52% center}.tile .q9 img{object-fit:contain;background:#f5ede2}
+#art .photo:is(.q6,.q7,.q8,.q9){aspect-ratio:880/436}
+#art .photo:is(.q6,.q7,.q8,.q9) img{object-fit:contain}
+dialog:not([open]){display:none}dialog[open]{position:fixed;inset:0;margin:auto;z-index:100;overflow:auto}</style></head>
 <body>
 <aside>
 <a class="logo" href="./" aria-label="爱俐海斯品牌参谋首页"><strong>ALEHES</strong><span>爱俐海斯<span class="bar"></span>品牌参谋</span></a>
@@ -41,7 +211,7 @@
 <button data-sku="soothing"><span>006</span> 沁润柔肤面膜</button>
 </div>
 <section class="product" id="soothing-card" hidden aria-label="沁润柔肤面膜">
-<button class="pack" data-image="q1" aria-label="放大沁润柔肤面膜双款复刻图"><img src="images/q1.webp" alt="爱俐海斯沁润柔肤面膜白底红花与深蓝粉花两款包装"></button>
+<button class="pack" data-image="q1" aria-label="放大沁润柔肤面膜双款复刻图"><img loading="lazy" src="images/q1.webp" alt="爱俐海斯沁润柔肤面膜白底红花与深蓝粉花两款包装"></button>
 <div class="spec"><small>NO. 006　 /　面膜　 ·　 28 mL / 片</small>
 <h2>沁润柔肤面膜</h2><div>HYDRA-SOOTHING FACIAL MASK</div>
 <p>一枝红花落在素白上，另一枝粉花在深蓝里透出微光。两款包装以同一道金线收尾。</p>
@@ -49,7 +219,7 @@
 <details><summary>使用方法</summary>洁面后，取出面膜，贴合面部静敷 10–20 分钟。取下面膜后，轻轻按摩至精华液吸收。</details>
 <div class="disclaimer">AI 包装复刻与系列创意图 · 外观以实物为准</div></div></section>
 <section class="product" id="mask-card" hidden aria-label="生物多糖焕颜面膜">
-<button class="pack" data-image="p1" aria-label="放大面膜包装复刻图"><img src="images/p1.webp" alt="爱俐海斯生物多糖焕颜面膜外盒与单片袋"></button>
+<button class="pack" data-image="p1" aria-label="放大面膜包装复刻图"><img loading="lazy" src="images/p1.webp" alt="爱俐海斯生物多糖焕颜面膜外盒与单片袋"></button>
 <div class="spec"><small>NO. 005　 /　面膜　 ·　 28 mL × 5 片</small>
 <h2>生物多糖焕颜面膜</h2><div>BIO-POLYSACCHARIDES FACIAL MASK</div>
 <p>白色外盒与单片袋上，蓝绿色的波纹从左下向右上舒展。迎着光，湿润的薄膜布透出细密的纤维纹理。</p>
@@ -57,7 +227,7 @@
 <details><summary>包装规格</summary>单片独立袋装，每片 28 mL，每盒 5 片。</details>
 <div class="disclaimer">AI 包装复刻与系列创意图 · 外观以实物为准</div></div></section>
 <section class="product" id="essence-card" hidden aria-label="生物多糖焕颜精华水">
-<button class="pack" data-image="n1" aria-label="放大精华水包装复刻图"><img src="images/n1.webp" alt="爱俐海斯生物多糖焕颜精华水银盖透明圆瓶与蓝绿色波纹"></button>
+<button class="pack" data-image="n1" aria-label="放大精华水包装复刻图"><img loading="lazy" src="images/n1.webp" alt="爱俐海斯生物多糖焕颜精华水银盖透明圆瓶与蓝绿色波纹"></button>
 <div class="spec"><small>NO. 004　 /　精华水　 ·　 100 mL</small>
 <h2>生物多糖焕颜精华水</h2><div>BIO-POLYSACCHARIDES ESSENCE LOTION</div>
 <p>一束蓝绿色细线沿瓶身起伏，像风吹过水面。转动圆瓶，银盖上的光也跟着移动。</p>
@@ -65,7 +235,7 @@
 <details><summary>产品资料中的「20%」</summary>品牌提供的商品图将 20% 标注在「半乳糖酵母样菌发酵产物滤液」旁，未列出滤液中各成分的浓度。</details>
 <div class="disclaimer">AI 包装复刻与系列创意图 · 外观以实物为准</div></div></section>
 <section class="product" id="hand-card" hidden aria-label="生物多糖柔润手霜">
-<button class="pack" data-image="m1" aria-label="放大手霜包装复刻图"><img src="images/m1.webp" alt="爱俐海斯生物多糖柔润手霜青绿花鸟软管"></button>
+<button class="pack" data-image="m1" aria-label="放大手霜包装复刻图"><img loading="lazy" src="images/m1.webp" alt="爱俐海斯生物多糖柔润手霜青绿花鸟软管"></button>
 <div class="spec"><small>NO. 003　 /　手部护理　 ·　 40 g</small>
 <h2>生物多糖柔润手霜</h2><div>BIO-POLYSACCHARIDES NOURISHING HAND CREAM</div>
 <p>一只粉红小鸟停在花枝上。青绿色软管握在掌心，黑色旋盖下，藏着一缕清淡的香气。</p>
@@ -73,7 +243,7 @@
 <details><summary>包装款式</summary>单支有喜鹊款、桃花款，礼盒有红色、蓝色两款。本组以青绿色花鸟软管为原型。</details>
 <div class="disclaimer">AI 包装复刻与系列创意图 · 外观以实物为准</div></div></section>
 <section class="product" id="cream-card" hidden aria-label="抗皱焕颜修护面霜">
-<button class="pack" data-image="k1" aria-label="放大面霜包装复刻图"><img src="images/k1.webp" alt="爱俐海斯抗皱焕颜修护面霜银盖白罐"></button>
+<button class="pack" data-image="k1" aria-label="放大面霜包装复刻图"><img loading="lazy" src="images/k1.webp" alt="爱俐海斯抗皱焕颜修护面霜银盖白罐"></button>
 <div class="spec"><small>NO. 002　 /　面霜　 ·　 50 g</small>
 <h2>抗皱焕颜修护面霜</h2><div>ANTI-WRINKLE RESURFACING CREAM</div>
 <p>圆润的白罐，镜面银盖。旋开盖子，乳白色的霜体像奶冻，轻挑时会留下一弯柔软的尖峰。</p>
@@ -81,7 +251,7 @@
 <details><summary>如何理解「25% 玻色因溶液」</summary>据产品资料，25% 指羟丙基四氢吡喃三醇、1,2-戊二醇和水组成的复配原料在面霜中的添加比例。单一成分的浓度未标明。</details>
 <div class="disclaimer">AI 包装复刻与系列创意图 · 外观以实物为准</div></div></section>
 <section class="product" id="cleanser-card" hidden aria-label="焕颜净润洁面膏">
-<button class="pack" data-image="j1" aria-label="放大包装复刻图"><img src="images/j1.webp" alt="爱俐海斯焕颜净润洁面膏白色软管与外盒"></button>
+<button class="pack" data-image="j1" aria-label="放大包装复刻图"><img loading="lazy" src="images/j1.webp" alt="爱俐海斯焕颜净润洁面膏白色软管与外盒"></button>
 <div class="spec"><small>NO. 001　 /　洁面　 ·　 100 g</small>
 <h2>焕颜净润洁面膏</h2><div>RENEWAL HYDRATING CLEANSER</div>
 <p>在掌心加水揉开，细密的泡沫带走面部多余的油脂和污垢。</p>
@@ -115,4 +285,356 @@
 <p>图像由 AI 创作，用于品牌视觉提案。产品外观与植物、成分图均为概念示意，实际包装与配方请以正式产品资料为准。</p>
 <p class="small">收藏保存在当前浏览器中。</p>
 </dialog>
-</body></html>
+<template id="basic"><a class="tile" href="images/q2.webp"><span class="photo"><img loading="lazy" src="images/q2.webp" alt="山茶映墙"></span></a><a class="tile" href="images/q1.webp"><span class="photo"><img loading="lazy" src="images/q1.webp" alt="沁润柔肤面膜"></span></a><a class="tile" href="images/q3.webp"><span class="photo"><img loading="lazy" src="images/q3.webp" alt="月下花影"></span></a><a class="tile" href="images/q4.webp"><span class="photo"><img loading="lazy" src="images/q4.webp" alt="金线描红"></span></a><a class="tile" href="images/q9.webp"><span class="photo"><img loading="lazy" src="images/q9.webp" alt="花间相遇"></span></a><a class="tile" href="images/q5.webp"><span class="photo"><img loading="lazy" src="images/q5.webp" alt="凝露成花"></span></a><a class="tile" href="images/q6.webp"><span class="photo"><img loading="lazy" src="images/q6.webp" alt="青枝白耳"></span></a><a class="tile" href="images/q7.webp"><span class="photo"><img loading="lazy" src="images/q7.webp" alt="轻纱含水"></span></a><a class="tile" href="images/q8.webp"><span class="photo"><img loading="lazy" src="images/q8.webp" alt="镜前时光"></span></a><a class="tile" href="images/p2.webp"><span class="photo"><img loading="lazy" src="images/p2.webp" alt="水晶展台"></span></a><a class="tile" href="images/p1.webp"><span class="photo"><img loading="lazy" src="images/p1.webp" alt="生物多糖焕颜面膜"></span></a><a class="tile" href="images/p3.webp"><span class="photo"><img loading="lazy" src="images/p3.webp" alt="露珠之下"></span></a><a class="tile" href="images/p5.webp"><span class="photo"><img loading="lazy" src="images/p5.webp" alt="石斛花影"></span></a><a class="tile" href="images/p4.webp"><span class="photo"><img loading="lazy" src="images/p4.webp" alt="薄如轻纱"></span></a><a class="tile" href="images/p8.webp"><span class="photo"><img loading="lazy" src="images/p8.webp" alt="银耳初雪"></span></a><a class="tile" href="images/p7.webp"><span class="photo"><img loading="lazy" src="images/p7.webp" alt="杏色午后"></span></a><a class="tile" href="images/p9.webp"><span class="photo"><img loading="lazy" src="images/p9.webp" alt="纸上青山"></span></a><a class="tile" href="images/p6.webp"><span class="photo"><img loading="lazy" src="images/p6.webp" alt="一盏晚灯"></span></a><a class="tile" href="images/n2.webp"><span class="photo"><img loading="lazy" src="images/n2.webp" alt="浮光入水"></span></a><a class="tile" href="images/n1.webp"><span class="photo"><img loading="lazy" src="images/n1.webp" alt="生物多糖焕颜精华水"></span></a><a class="tile" href="images/n3.webp"><span class="photo"><img loading="lazy" src="images/n3.webp" alt="一线成波"></span></a><a class="tile" href="images/n7.webp"><span class="photo"><img loading="lazy" src="images/n7.webp" alt="石斛凝露"></span></a><a class="tile" href="images/n4.webp"><span class="photo"><img loading="lazy" src="images/n4.webp" alt="涟漪之间"></span></a><a class="tile" href="images/n5.webp"><span class="photo"><img loading="lazy" src="images/n5.webp" alt="流动的纱"></span></a><a class="tile" href="images/n6.webp"><span class="photo"><img loading="lazy" src="images/n6.webp" alt="山水留白"></span></a><a class="tile" href="images/n8.webp"><span class="photo"><img loading="lazy" src="images/n8.webp" alt="晨妆时分"></span></a><a class="tile" href="images/n9.webp"><span class="photo"><img loading="lazy" src="images/n9.webp" alt="深蓝潮汐"></span></a><a class="tile" href="images/m2.webp"><span class="photo"><img loading="lazy" src="images/m2.webp" alt="绣球花开"></span></a><a class="tile" href="images/m1.webp"><span class="photo"><img loading="lazy" src="images/m1.webp" alt="生物多糖柔润手霜"></span></a><a class="tile" href="images/m3.webp"><span class="photo"><img loading="lazy" src="images/m3.webp" alt="花间一羽"></span></a><a class="tile" href="images/m8.webp"><span class="photo"><img loading="lazy" src="images/m8.webp" alt="掌心暖阳"></span></a><a class="tile" href="images/m4.webp"><span class="photo"><img loading="lazy" src="images/m4.webp" alt="一抹花白"></span></a><a class="tile" href="images/m5.webp"><span class="photo"><img loading="lazy" src="images/m5.webp" alt="石斛与银耳"></span></a><a class="tile" href="images/m9.webp"><span class="photo"><img loading="lazy" src="images/m9.webp" alt="月洞门前"></span></a><a class="tile" href="images/m7.webp"><span class="photo"><img loading="lazy" src="images/m7.webp" alt="悬珠"></span></a><a class="tile" href="images/m6.webp"><span class="photo"><img loading="lazy" src="images/m6.webp" alt="随行巴黎"></span></a><a class="tile" href="images/k2.webp"><span class="photo"><img loading="lazy" src="images/k2.webp" alt="深碧悬光"></span></a><a class="tile" href="images/k1.webp"><span class="photo"><img loading="lazy" src="images/k1.webp" alt="抗皱焕颜修护面霜"></span></a><a class="tile" href="images/k3.webp"><span class="photo"><img loading="lazy" src="images/k3.webp" alt="奶冻留痕"></span></a><a class="tile" href="images/k6.webp"><span class="photo"><img loading="lazy" src="images/k6.webp" alt="山茶初白"></span></a><a class="tile" href="images/k4.webp"><span class="photo"><img loading="lazy" src="images/k4.webp" alt="竖纹与弧线"></span></a><a class="tile" href="images/k7.webp"><span class="photo"><img loading="lazy" src="images/k7.webp" alt="霞光入绢"></span></a><a class="tile" href="images/k5.webp"><span class="photo"><img loading="lazy" src="images/k5.webp" alt="凝露成珠"></span></a><a class="tile" href="images/k8.webp"><span class="photo"><img loading="lazy" src="images/k8.webp" alt="一勺柔白"></span></a><a class="tile" href="images/k9.webp"><span class="photo"><img loading="lazy" src="images/k9.webp" alt="月照远山"></span></a><a class="tile" href="images/j2.webp"><span class="photo"><img loading="lazy" src="images/j2.webp" alt="一池水光"></span></a><a class="tile" href="images/j1.webp"><span class="photo"><img loading="lazy" src="images/j1.webp" alt="焕颜净润洁面膏"></span></a><a class="tile" href="images/j6.webp"><span class="photo"><img loading="lazy" src="images/j6.webp" alt="细沫之间"></span></a><a class="tile" href="images/j3.webp"><span class="photo"><img loading="lazy" src="images/j3.webp" alt="石斛花开"></span></a><a class="tile" href="images/j8.webp"><span class="photo"><img loading="lazy" src="images/j8.webp" alt="日出之前"></span></a><a class="tile" href="images/j5.webp"><span class="photo"><img loading="lazy" src="images/j5.webp" alt="银耳如雪"></span></a><a class="tile" href="images/j4.webp"><span class="photo"><img loading="lazy" src="images/j4.webp" alt="晨间盥洗"></span></a><a class="tile" href="images/j7.webp"><span class="photo"><img loading="lazy" src="images/j7.webp" alt="青透切面"></span></a><a class="tile" href="images/j9.webp"><span class="photo"><img loading="lazy" src="images/j9.webp" alt="掌心起泡"></span></a><a class="tile" href="images/i1.webp"><span class="photo"><img loading="lazy" src="images/i1.webp" alt="感知之美"></span></a><a class="tile" href="images/i2.webp"><span class="photo"><img loading="lazy" src="images/i2.webp" alt="肌肤解码"></span></a><a class="tile" href="images/i3.webp"><span class="photo"><img loading="lazy" src="images/i3.webp" alt="日常有光"></span></a><a class="tile" href="images/i7.webp"><span class="photo"><img loading="lazy" src="images/i7.webp" alt="荒野玫瑰"></span></a><a class="tile" href="images/i5.webp"><span class="photo"><img loading="lazy" src="images/i5.webp" alt="层间的光"></span></a><a class="tile" href="images/i8.webp"><span class="photo"><img loading="lazy" src="images/i8.webp" alt="琥珀色的木香"></span></a><a class="tile" href="images/i4.webp"><span class="photo"><img loading="lazy" src="images/i4.webp" alt="玻璃之链"></span></a><a class="tile" href="images/i9.webp"><span class="photo"><img loading="lazy" src="images/i9.webp" alt="雾窗与针织物"></span></a><a class="tile" href="images/i6.webp"><span class="photo"><img loading="lazy" src="images/i6.webp" alt="水、乳、霜"></span></a><a class="tile" href="images/e1.webp"><span class="photo"><img loading="lazy" src="images/e1.webp" alt="水面绽开"></span></a><a class="tile" href="images/e3.webp"><span class="photo"><img loading="lazy" src="images/e3.webp" alt="扇底生风"></span></a><a class="tile" href="images/g2.webp"><span class="photo"><img loading="lazy" src="images/g2.webp" alt="推开的轨迹"></span></a><a class="tile" href="images/e5.webp"><span class="photo"><img loading="lazy" src="images/e5.webp" alt="天光初醒"></span></a><a class="tile" href="images/f2.webp"><span class="photo"><img loading="lazy" src="images/f2.webp" alt="橙色交点"></span></a><a class="tile" href="images/g9.webp"><span class="photo"><img loading="lazy" src="images/g9.webp" alt="一窗枫色"></span></a><a class="tile" href="images/e7.webp"><span class="photo"><img loading="lazy" src="images/e7.webp" alt="水声先醒来"></span></a><a class="tile" href="images/g3.webp"><span class="photo"><img loading="lazy" src="images/g3.webp" alt="水珠滑过眉骨"></span></a><a class="tile" href="images/f5.webp"><span class="photo"><img loading="lazy" src="images/f5.webp" alt="搅拌之后"></span></a><a class="tile" href="images/g4.webp"><span class="photo"><img loading="lazy" src="images/g4.webp" alt="竹间一线光"></span></a><a class="tile" href="images/f4.webp"><span class="photo"><img loading="lazy" src="images/f4.webp" alt="停一停"></span></a><a class="tile" href="images/f3.webp"><span class="photo"><img loading="lazy" src="images/f3.webp" alt="出门前的三件事"></span></a><a class="tile" href="images/f8.webp"><span class="photo"><img loading="lazy" src="images/f8.webp" alt="朱砂的褶皱"></span></a><a class="tile" href="images/e2.webp"><span class="photo"><img loading="lazy" src="images/e2.webp" alt="抬头的那一刻"></span></a><a class="tile" href="images/e4.webp"><span class="photo"><img loading="lazy" src="images/e4.webp" alt="一片芦荟的剖面"></span></a><a class="tile" href="images/e6.webp"><span class="photo"><img loading="lazy" src="images/e6.webp" alt="杏色日晷"></span></a><a class="tile" href="images/g5.webp"><span class="photo"><img loading="lazy" src="images/g5.webp" alt="贝壳里的晨曦"></span></a><a class="tile" href="images/h1.webp"><span class="photo"><img loading="lazy" src="images/h1.webp" alt="空出一片天"></span></a><a class="tile" href="images/f9.webp"><span class="photo"><img loading="lazy" src="images/f9.webp" alt="从一粒燕麦开始"></span></a><a class="tile" href="images/h5.webp"><span class="photo"><img loading="lazy" src="images/h5.webp" alt="水巷里的两点红"></span></a><a class="tile" href="images/e9.webp"><span class="photo"><img loading="lazy" src="images/e9.webp" alt="天空的背面"></span></a><a class="tile" href="images/h8.webp"><span class="photo"><img loading="lazy" src="images/h8.webp" alt="下课以后"></span></a><a class="tile" href="images/h4.webp"><span class="photo"><img loading="lazy" src="images/h4.webp" alt="水色三重奏"></span></a><a class="tile" href="images/g1.webp"><span class="photo"><img loading="lazy" src="images/g1.webp" alt="茶汤入盏"></span></a><a class="tile" href="images/h2.webp"><span class="photo"><img loading="lazy" src="images/h2.webp" alt="离开管口的一秒"></span></a><a class="tile" href="images/f6.webp"><span class="photo"><img loading="lazy" src="images/f6.webp" alt="一环青玉"></span></a><a class="tile" href="images/h3.webp"><span class="photo"><img loading="lazy" src="images/h3.webp" alt="晾一件白衬衫"></span></a><a class="tile" href="images/g6.webp"><span class="photo"><img loading="lazy" src="images/g6.webp" alt="剖开一颗柑橘"></span></a><a class="tile" href="images/e8.webp"><span class="photo"><img loading="lazy" src="images/e8.webp" alt="并排的两种流动"></span></a><a class="tile" href="images/f7.webp"><span class="photo"><img loading="lazy" src="images/f7.webp" alt="蓝夜留白"></span></a><a class="tile" href="images/g8.webp"><span class="photo"><img loading="lazy" src="images/g8.webp" alt="夜色有声"></span></a><a class="tile" href="images/g7.webp"><span class="photo"><img loading="lazy" src="images/g7.webp" alt="读完这一页"></span></a><a class="tile" href="images/h6.webp"><span class="photo"><img loading="lazy" src="images/h6.webp" alt="两种太阳色"></span></a><a class="tile" href="images/h7.webp"><span class="photo"><img loading="lazy" src="images/h7.webp" alt="一盏纸月"></span></a><a class="tile" href="images/h9.webp"><span class="photo"><img loading="lazy" src="images/h9.webp" alt="风从草尖来"></span></a><a class="tile" href="images/a1.webp"><span class="photo"><img loading="lazy" src="images/a1.webp" alt="水光之间"></span></a><a class="tile" href="images/a2.webp"><span class="photo"><img loading="lazy" src="images/a2.webp" alt="肌肤有自己的语言"></span></a><a class="tile" href="images/a3.webp"><span class="photo"><img loading="lazy" src="images/a3.webp" alt="白荷初绽"></span></a><a class="tile" href="images/a4.webp"><span class="photo"><img loading="lazy" src="images/a4.webp" alt="凝露中的气泡"></span></a><a class="tile" href="images/b2.webp"><span class="photo"><img loading="lazy" src="images/b2.webp" alt="先听见自己"></span></a><a class="tile" href="images/a5.webp"><span class="photo"><img loading="lazy" src="images/a5.webp" alt="蜜桃色的午后"></span></a><a class="tile" href="images/a6.webp"><span class="photo"><img loading="lazy" src="images/a6.webp" alt="竹影入室"></span></a><a class="tile" href="images/b3.webp"><span class="photo"><img loading="lazy" src="images/b3.webp" alt="一滴的尺度"></span></a><a class="tile" href="images/b1.webp"><span class="photo"><img loading="lazy" src="images/b1.webp" alt="晨起，挽发"></span></a><a class="tile" href="images/b5.webp"><span class="photo"><img loading="lazy" src="images/b5.webp" alt="一抹橘红"></span></a><a class="tile" href="images/c8.webp"><span class="photo"><img loading="lazy" src="images/c8.webp" alt="双色相逢"></span></a><a class="tile" href="images/b9.webp"><span class="photo"><img loading="lazy" src="images/b9.webp" alt="让光慢下来"></span></a><a class="tile" href="images/a7.webp"><span class="photo"><img loading="lazy" src="images/a7.webp" alt="早晨，留出五分钟"></span></a><a class="tile" href="images/c5.webp"><span class="photo"><img loading="lazy" src="images/c5.webp" alt="细看晶体"></span></a><a class="tile" href="images/c4.webp"><span class="photo"><img loading="lazy" src="images/c4.webp" alt="柿子熟了"></span></a><a class="tile" href="images/c3.webp"><span class="photo"><img loading="lazy" src="images/c3.webp" alt="触感的距离"></span></a><a class="tile" href="images/c6.webp"><span class="photo"><img loading="lazy" src="images/c6.webp" alt="柔的形状"></span></a><a class="tile" href="images/b4.webp"><span class="photo"><img loading="lazy" src="images/b4.webp" alt="银色回响"></span></a><a class="tile" href="images/b7.webp"><span class="photo"><img loading="lazy" src="images/b7.webp" alt="荷叶留珠"></span></a><a class="tile" href="images/b8.webp"><span class="photo"><img loading="lazy" src="images/b8.webp" alt="油相观察"></span></a><a class="tile" href="images/d4.webp"><span class="photo"><img loading="lazy" src="images/d4.webp" alt="循着海风"></span></a><a class="tile" href="images/c1.webp"><span class="photo"><img loading="lazy" src="images/c1.webp" alt="倒映的山"></span></a><a class="tile" href="images/d3.webp"><span class="photo"><img loading="lazy" src="images/d3.webp" alt="蓝调正午"></span></a><a class="tile" href="images/d5.webp"><span class="photo"><img loading="lazy" src="images/d5.webp" alt="山茶一枝"></span></a><a class="tile" href="images/a9.webp"><span class="photo"><img loading="lazy" src="images/a9.webp" alt="乳霜的弧线"></span></a><a class="tile" href="images/d7.webp"><span class="photo"><img loading="lazy" src="images/d7.webp" alt="带走一片晴空"></span></a><a class="tile" href="images/a8.webp"><span class="photo"><img loading="lazy" src="images/a8.webp" alt="流动的秩序"></span></a><a class="tile" href="images/c7.webp"><span class="photo"><img loading="lazy" src="images/c7.webp" alt="镜前的早晨"></span></a><a class="tile" href="images/d9.webp"><span class="photo"><img loading="lazy" src="images/d9.webp" alt="薄膜虹彩"></span></a><a class="tile" href="images/d1.webp"><span class="photo"><img loading="lazy" src="images/d1.webp" alt="银耳的另一面"></span></a><a class="tile" href="images/c2.webp"><span class="photo"><img loading="lazy" src="images/c2.webp" alt="雪线之上"></span></a><a class="tile" href="images/d8.webp"><span class="photo"><img loading="lazy" src="images/d8.webp" alt="一碗清寂"></span></a><a class="tile" href="images/d6.webp"><span class="photo"><img loading="lazy" src="images/d6.webp" alt="光的切面"></span></a><a class="tile" href="images/b6.webp"><span class="photo"><img loading="lazy" src="images/b6.webp" alt="双手的片刻"></span></a><a class="tile" href="images/d2.webp"><span class="photo"><img loading="lazy" src="images/d2.webp" alt="一株石斛"></span></a><a class="tile" href="images/c9.webp"><span class="photo"><img loading="lazy" src="images/c9.webp" alt="回到自己的尺度"></span></a></template><script>
+document.addEventListener('error',function(e){
+ var img=e.target;
+ if(img.tagName==='IMG'&&!img.dataset.retried){
+ img.dataset.retried='1';setTimeout(function(){if(img.isConnected)img.src=img.src.split('?')[0]+'?retry=1'},650);
+ }
+},true);
+Array.prototype.forEach.call(document.querySelectorAll('dialog'),function(d){
+ if(!d.showModal){
+ d.showModal=function(){d.setAttribute('open','');d.open=true};
+ d.close=function(){d.removeAttribute('open');d.open=false;if(d.onclose)d.onclose()};
+ }
+});
+</script><script>
+const sections=[
+ ['全部作品','all'],['概念海报','picture'],['产品静物','bottle'],['视觉元素','shapes'],
+ ['肌肤肖像','face'],['日常场景','sun'],['东方美学','lotus'],['成分科学','lab'],['我的收藏','bookmark']
+];
+const works=[
+["i7",5,"荒野玫瑰","珊瑚粉 花瓣 香气","让珊瑚粉色花瓣先入画，再问读者，哪一缕香气让你想起某一段夏天？","ffb5c3 f8e478 b5d4cc"],
+["i5",7,"层间的光","屏障 切面 薄层","用半透明的层叠切面打开屏障专题，从清洁后感到紧绷的时刻写起。","c8e6e4 f0dce1 e9eef0"],
+["i8",5,"琥珀色的木香","清檀 乌木 香气","木纹、琥珀光与缓慢移动的影子，给清檀与乌木的香气一个看得见的场景。","dd983c 894123 ffcc83"],
+["i4",7,"玻璃之链","多糖 链状结构 玻璃","玻璃珠连接成链，借由重复的单元理解多糖。延伸阅读时区分原料研究和成品证据。","b9afe8 46d1ca e9eef0"],
+["i9",5,"雾窗与针织物","换季 针织 温度","雾气留在玻璃上，针织衫又回到手边。把天气的变化和每天的肤感写在一起。","84bbb9 faf6f0 a1bcd0"],
+["i6",7,"水、乳、霜","三种质地 配方 乳液","同一块玻璃上并排放置水滴、乳液和面霜，比较边缘、光泽和摊开的程度。","b9afe8 e9eef0 f7f4ee"],
+["e1",2,"水面绽开","水花 青绿 银盖","瓶身站在正中，向两侧扬起的水花像一双翅膀。把这张图放在夏季系列开头，下一张可以接一滴落在脸上的水。","a6d5cd f1f6ee 568e8a"],
+["e3",6,"扇底生风","折扇 竹骨 黛绿","竹骨从画角向外散开，叶影在扇面上合拢。把开合的动作留给夏日礼盒，掀开内页，才看见一整面绿。","183e31 e9dbbe bd945d"],
+["g2",7,"推开的轨迹","透明 凝胶 延展","把刮片平推一次，留下薄厚不同的平行纹路。与乳霜篇采用相同的取景尺度，让读者看清质地的区别。","8abbd0 c6e5ee 528eac"],
+["e5",1,"天光初醒","海平线 粉霞 晨光","太阳刚离开海面一点，天空还带着夜里的淡紫。把标题留在上方，给清晨的第一篇图文留一段安静的开场。","f2c9bc bdbed5 938f9c","FIRST LIGHT"],
+["f2",2,"橙色交点","朱橙 随行瓶 磨砂","圆角小瓶斜穿两片橙色圆盘，磨砂轮廓从亮色中浮出来。适合随行装的夏季橱窗，远看先见色块，近看再读瓶身。","df4f1c e7b7ac f6e0ce"],
+["g9",6,"一窗枫色","园林 月洞门 红枫","沿着月洞门的弧度看过去，红枫只占一角。可以把这个比例用在秋季橱窗，透过圆形开口看到里面的产品。","eee1cb 8e3023 4b4637"],
+["e7",5,"水声先醒来","洗手台 早晨 旅居","窗上还有雾，水龙头已经打开。拍一间短住的浴室，只在台面上放一支熟悉的瓶子和一枝小花。","9ac5c3 e7dfd3 8b7560"],
+["g3",4,"水珠滑过眉骨","水滴 男性 近景","只取一侧眉眼，水珠在颧骨边缘停了一下。用清洁后的近景，记录肌肤从湿润到渐干的片刻。","c48e6f e9ba90 36221a"],
+["f5",7,"搅拌之后","乳液 乳化 玻璃棒","玻璃棒划出一圈浅浅的旋涡。用俯视镜头记录搅拌前后外观的变化，再以示意图解释乳化过程。","d9d7cf f5f4f0 a8acaa"],
+["g4",2,"竹间一线光","青竹 磨砂 苔绿","瓶身与竹节并排直立，一线斜光把两者分开。借这一明一暗，为绿色玻璃找一个有层次的背景。","a7b792 1f3e2e 718537"],
+["f4",1,"停一停","翠鸟 荷塘 留白","鸟停在一片小小的荷叶上，水面的涟漪还没散。让标题离它远一点，把视线从字句慢慢带回水面。","c2d7ce 819c8d 245277","A MOMENT OF STILLNESS"],
+["f3",5,"出门前的三件事","旅行 化妆包 丝绸","束起头发，戴上墨镜，收好随身的小瓶。俯拍半开的布包，把一次出门写成三个很短的动作。","dad0b9 9da994 61422b"],
+["f8",3,"朱砂的褶皱","朱红 织物 纹理","两道弧线叠在一起，逆光把纱线一根根照亮。取最密的纹理做节日礼盒内衬，开盒时露出一线朱红。","b3240c eb592c ffaf6a"],
+["e2",4,"抬头的那一刻","雀斑 水光 笑意","水面的反光落在颊边，人正好抬头笑了。保留眼尾的细纹和鼻梁上的雀斑，让表情先于妆容进入视线。","e6b08b f5dfcc 422e25"],
+["e4",7,"一片芦荟的剖面","芦荟 凝胶 植物","把叶片切面和垂落的透明汁液放在同一个焦平面。下一页可以并列展示叶片、提取物与凝胶成品，分别标注来源。","9baa47 dbe6cb 536924"],
+["e6",2,"杏色日晷","杏粉 面霜 陶土","罐盖的亮边和拱形投影相切。固定机位，依次记录日光从罐身移到台面的三个时刻，可延展成一组午后静物。","e99a76 f3cdb0 9d5038"],
+["g5",3,"贝壳里的晨曦","贝母 珠光 淡粉","一片贝壳里，粉色沿着弧线慢慢过渡到青白。把两端颜色印在同一张纸上，倾斜观察珠光在不同角度的变化。","e4c6c1 e9e2d9 c7b1b9"],
+["h1",1,"空出一片天","云朵 蓝天 轻盈","云只占右下角很小的一块。把画面里最宽的地方留给天空，作为轻盈主题的第一张海报。","90b4d8 dce4ef 668fba","OPEN SKY"],
+["f9",7,"从一粒燕麦开始","燕麦 谷物 原料","完整谷粒与薄片放在一起，形态差异一目了然。做燕麦原料专题时，再补上具体原料的加工方式与配方名称。","c68b3d edc587 f7edda"],
+["h5",6,"水巷里的两点红","江南 水巷 灯笼","白墙与黑瓦到了水里就变得松散，只有两点红依旧清晰。取一条倒影做节庆长幅，留住江南水面的晃动。","476e64 eae0d3 ce4023"],
+["e9",3,"天空的背面","镜面 银色 弧线","一条银色曲面把天空翻了过来。截取弯折处的亮线，用在瓶肩、展台边缘或包装上的局部烫银。","9fbeda e6eaed 5b696d"],
+["h8",5,"下课以后","舞鞋 运动 针织","鞋尖的磨损是这张照片里最值得留下的细节。让一瓶随身护理和换下的舞鞋并排，记录练习结束后的十分钟。","c99883 e9d7c3 917051"],
+["h4",2,"水色三重奏","系列陈列 银盖 透明","雾青、乳白、透明，三只瓶子共用一线水面。让银盖的高光保持一致，靠玻璃的通透程度区分款式。","b9cdca e4d8d9 bdbfd8"],
+["g1",6,"茶汤入盏","白瓷 茶汤 叶影","一线茶汤把壶嘴和白瓷杯接在一起，杯底的光又落到桌上。配一张同色精华的近景，试试从茶席切换到梳妆台。","d3d8b8 c58c28 637150"],
+["h2",7,"离开管口的一秒","膏体 软管 稠度","记录膏体挤出后弯曲、折回、落下的瞬间。把同一动作分成三帧，观察形状和边缘光泽的变化。","eab7a0 f5d8c4 9b7766"],
+["f6",6,"一环青玉","玉镯 透光 亚麻","日光穿过玉镯，在布面上留下更浓的一层绿。选包装玻璃时，可以对照外缘、内圈与透光处的三种色深。","a3b27d e7d3b4 786345"],
+["h3",5,"晾一件白衬衫","棉麻 衣物 树影","把袖子挽起一折，衣摆轻轻离开墙面。写到洗后触感，可以先从一件晒过太阳的白衬衫说起。","f0eadf a2a68a 7e815e"],
+["g6",7,"剖开一颗柑橘","柑橘 果皮 植物","果皮、果肉与种子同时入镜。配图可以从这里提出一个问题：配方表里的植物原料，取自果实的哪一部分？","e6b033 819fb2 617224"],
+["e8",7,"并排的两种流动","试管 水相 油相","青色与金色各占一支试管。用同一角度倾斜两支管子，观察液面如何移动，作为认识水相与油相的开场。","9dcac1 d8ad68 f6f3eb"],
+["f7",2,"蓝夜留白","深蓝 夜间 精华瓶","把银盖和底座照亮，瓶身只留一圈细窄的蓝边。深色系列可以沿用白色字标，让它在低光里也清楚可读。","112853 365792 c5cad5"],
+["g8",1,"夜色有声","夜间 沙丘 月光","一道银边越过沙脊，在深蓝里慢慢隐去。和蓝色瓶身并排陈列，让两张画面里的高光连起来。","0e273a 7f9aaa 03111d","AFTER DARK"],
+["g7",5,"读完这一页","夜读 床头 面霜","合上书前，先把眼镜放在一边。让台灯照亮书页和银色罐盖，给夜间护理留出一个自然的出场时刻。","cc985b 875537 e6cfaa"],
+["h6",3,"两种太阳色","暖黄 橙色 叠色","两片透明色板交叠，在边缘生出一道更亮的橙。可将它们做成半透明封套，抽出内页时改变色块的重合范围。","f6c745 eb792d f3c6a7"],
+["h7",6,"一盏纸月","纸灯 竹骨 暖光","细竹篾把一轮暖光分成许多小格。用侧面的暗部衬出纸纤维，给中秋礼盒找一种柔和的光。","d89148 f2c58b 342416"],
+["h9",1,"风从草尖来","芒草 微风 青白","一枝芒草朝画面中央轻轻弯下去。让字落在风吹去的方向，用一张安静的海报收住这一组影像。","c6d5cd 99b4aa ede8db","A SOFT BREEZE"],
+['a1',2,'水光之间','青绿 水面 银盖','斜放的瓶身切开水纹，银色瓶盖接住最亮的一束光。适合作为水感系列的首张产品主视觉。','76b8b8 d1ede0 457780'],
+['a2',4,'肌肤有自己的语言','水滴 自然肤色 侧颜','让光贴着颧骨走，保留雀斑和细小的水珠。肖像开篇可以从一句「今天，皮肤感觉怎么样？」写起。','ecc3a2 b77956 4c372d'],
+['a3',6,'白荷初绽','花瓣 留白 月白','把一朵白荷放大到越出画框，逆光照见花瓣的薄与透。夏日篇章可以借同样的弧线，转场到一抹乳霜。','f7efdd b6cccb cdb688'],
+['a4',7,'凝露中的气泡','凝胶 气泡 青绿','用大小不一的气泡作比例尺，观察凝胶里透光的路径。适合作为「水、乳、霜，质地有何不同」的开篇。','8dcac8 ddf1e8 397c80'],
+['b2',1,'先听见自己','江南 东方美学 山水','远山一层层退开，只留一叶小舟。把标题放在湖面上方的雾里，作为「感知之美」的序章。','d4e3e6 8bb8bd 426c70','LISTEN WITHIN'],
+['a5',2,'蜜桃色的午后','桃粉 面霜 静物','蜜桃的绒毛与玻璃的光滑放在一起，让人联想到两种触感。画面取桃子的颜色，作夏季包装的配色参考。','e3ac94 f5d9c9 b5684d'],
+['a6',6,'竹影入室','青瓷 竹叶 光影','竹叶在纸窗上投出第二幅画。空间陈列可以沿用这组青瓷、原木与暖白的搭配。','b4ba99 e9dabf 785338'],
+['b3',7,'一滴的尺度','精华 滴管 透明','将滴管尖端放大，在液滴将落未落时停住。把它用在配方专栏里，谈谈一滴与一次用量之间的区别。','97c5d6 e7f5f7 5089a0'],
+['b1',4,'晨起，挽发','发簪 肩颈 晨光','从背后看一个人挽起头发，镜头停在耳畔。把护肤故事的第一幕放在打开瓶盖之前。','c4dce6 e1af88 342a24'],
+['b5',3,'一抹橘红','橙色 花瓣 纹理','一片花瓣展开，细纹从深红过渡到明橙。这一抹暖色适合穿插在连续的青绿色画面之间。','ff662b ffc59c d4411e'],
+['c8',2,'双色相逢','青绿 桃粉 包装','以高矮拉开两只瓶子的节奏，共用一条反光的底线。适合双品组合和季节限定的包装研究。','bce0de f3c9bb e0dfec'],
+['b9',1,'让光慢下来','海风 薄纱 蓝色','借一层白纱柔化海天交界的线条。让文字随帘幕轻轻落下，用作「感知之美」光影篇封面。','e4eeec 9bcbd2 b4cfde','SLOW LIGHT'],
+['a7',5,'早晨，留出五分钟','毛巾 浴室 晨光','毛巾还带着暖意，洗手台已被晨光照亮。日常专栏从这个小小的停顿开始。','f1e7d8 c0d9ce 94765c'],
+['c5',7,'细看晶体','晶体 粉末 微距','让焦点从一颗晶体移向整片粉末。适合在原料观察栏目中引出粒径、形态与触感的讨论。','dee7f2 98b8cf f8f8ff'],
+['c4',6,'柿子熟了','秋日 朱橙 节气','一枚柿子落在粗粝的石面上，橙红色在暗绿里更亮。用一件时令小物，给秋日篇章定色。','dd6031 303e32 b99c74'],
+['c3',4,'触感的距离','面霜 指尖 肌肤','把注意力放在指尖触及面颊的瞬间。保留乳霜边缘的厚薄变化，作为质地故事的第二个镜头。','f3e5d8 d29979 774d3c'],
+['c6',1,'柔的形状','薄纱 丝带 青绿','一缕青色薄纱从画外翻进来，又从另一端离开。让柔软成为看得见的线条。','afc4b6 f5f2ed 849d90','SOFT FORMS'],
+['b4',2,'银色回响','银色 镜面 精华','用一片弯曲的金属面呼应瓶盖，映出窗外的天空。适合强调包装材质与瓶肩轮廓的近景。','bad5da f1eee9 6c797c'],
+['b7',6,'荷叶留珠','荷塘 露水 绿色','叶脉向外铺开，水珠却聚成圆形。借这一散一聚，做夏日专题的章节过渡。','5b8036 a6b96c 263e25'],
+['b8',7,'油相观察','金色 培养皿 油滴','把透明器皿叠放在一起，观察油滴边缘的高光。适合作为油相、水相与乳化主题的视觉引子。','eec574 f7eacb c7964e'],
+['d4',5,'循着海风','海边 旅行 白裙','慢快门留住奔跑时的模糊轮廓。旅行故事用这个远景打开，再切到行李中的小小一瓶。','91b8db eae4db b78062'],
+['c1',3,'倒映的山','玻璃球 水色 折射','让一座山在玻璃球里倒过来。圆形、地平线和折射光可以转译成橱窗装置的三个元素。','c1d9d4 819d95 f5f4db'],
+['d3',2,'蓝调正午','钴蓝 泵瓶 包装','纯蓝背景衬出乳白瓶身，细窄的金属台面让边缘更清晰。适合夏季传播里的高彩度版本。','12489d f0efed 99d2d1'],
+['d5',6,'山茶一枝','山茶 红色 纸影','把一枝山茶平放在有纹理的纸上，花影自然构成另一层剪纸。用来探索新年礼盒的花色。','c72538 6d8036 ece1d3'],
+['a9',7,'乳霜的弧线','乳霜 质地 象牙白','观察刮刀经过后留下的棱线、沟槽和亮面。可以与凝胶微距并排，展示两种质地的视觉差异。','f7f3ed ded2bc b09c82'],
+['d7',5,'带走一片晴空','手持 晴天 旅行','抬手把瓶子举到天空里，水珠和指尖都沾上阳光。为旅行篇保留一点随手记录的亲近感。','76aada c9e2de cb9775'],
+['a8',1,'流动的秩序','波纹 蓝色 水面','波纹明暗交错，视线在重复中缓慢移动。以白色字标压住水面，适合作为水感系列的扉页。','88b6c9 cde4e8 558ea9','THE RHYTHM OF WATER'],
+['c7',5,'镜前的早晨','梳妆台 晨光 木质','镜子里只有晨光和树影。让木色包围熟悉的青绿，作为居家护理场景的取景建议。','a99976 d3debb 835835'],
+['d9',3,'薄膜虹彩','偏光 珍珠 光泽','把极薄的粉紫与青蓝铺在同一层光泽上。用这一组色彩试验包装内衬与珠光纸。','c3d9d9 e1cacf b1bfd1'],
+['d1',7,'银耳的另一面','银耳 多糖 微距','透过光观察银耳的褶皱，以熟悉的食材开启多糖专题。后续图文可分开呈现原料、提取物和成品。','deb06b fae7c5 fff6ea'],
+['c2',2,'雪线之上','雪山 面霜 白色','借山峰的轮廓呼应乳霜的尖顶，让冷白与暖白在同一画面里相遇。用于冬日产品视觉提案。','e4edf5 9ebed6 f6eadf'],
+['d8',6,'一碗清寂','漆器 白花 倒影','黑色漆碗里浮着一朵白花。水面倒映窗影，适合放在夜间护理故事的最后一页。','242521 e6dabf 9b9183'],
+['d6',3,'光的切面','玻璃 棱镜 青蓝','透明方块把阳光折成细窄的彩边。取它的切面和投影，延伸到展台陈列与印刷局部光油。','8bbfc6 f0e8d6 3a7d8e'],
+['b6',5,'双手的片刻','茶杯 手部 午后','双手捧起温热的茶杯。用「今天这双手做了什么」作开场，记录手与日常器物的关系。','c6a67b f1e3ce 898d47'],
+['d2',7,'一株石斛','铁皮石斛 植物 花','从花、茎和叶的形态开始讲植物故事。用于铁皮石斛选题的概念配图，正式科普应配经鉴定的物种照片。','a6b798 f1e8ba 526624'],
+['c9',1,'回到自己的尺度','水纹 平衡 石头','三枚石子叠在水里，重心落定，水纹仍在往外走。以这一幅结束「感知之美」的平衡篇。','96b9b7 394e51 dde3cf','IN BALANCE']
+].map(([id,cat,title,tags,caption,palette,en])=>({id,cat,title,tags,caption,palette,en,series:cat===7?'肌肤解码':cat===5?'日常有光':'感知之美'}));
+
+const editions=[
+ ['感知之美','THE ART OF SENSING','46d1ca ffb5c3 faf6f0','以相叠的圆与椭圆表现感知。青色玻璃折射出柔粉色的影子，暖白的空隙留给光。'],
+ ['肌肤解码','THE LANGUAGE OF SKIN','46d1ca b9afe8 e9eef0','重复的椭圆逐层旋转，借淡紫与银灰呈现观察的过程。系列中的结构画面均为艺术示意。'],
+ ['日常有光','THE BEAUTY OF EVERYDAY','46d1ca f8e478 ff9978','让明黄的圆落在珊瑚橙色的波纹上。阳光穿过器物，再落到触手可及的织物上。']
+];
+const routes={'触感':[4,15,20],'换季':[3,12,22],'做减法':[6,8,21],'夜晚':[0,13,17]};
+const briefs=[["b2","先听见自己","外界的声音停下来，今天最想回应的感受是什么？"],["a2","肌肤有自己的语言","细看一张脸的纹理、颜色和水光，记录此刻的肌肤感受。"],["d6","让光慢下来","追踪光穿过玻璃的方向，看它在不同时间留下的颜色。"],["a8","流动的秩序","水纹不断改变形状，在变化中寻找自己的节奏。"],["c6","触感的距离","把一块纱轻轻放在手背上。拿开后，织纹留下的浅印能停留多久？"],["c1","把差别讲清楚","透过一枚透镜观察同一片山，谈谈角度怎样影响我们对差异的判断。"],["e7","把选择还给日常","看看洗手台上的瓶瓶罐罐，哪些真的用得顺手？"],["c9","回到自己的尺度","三枚石子各有重心。给自己留出空间，重新衡量什么叫刚刚好。"],["i5","肌肤，其实是一套精密的防御系统","用半透明的层叠切面打开屏障专题，从清洁后感到紧绷的时刻写起。"],["i4","认识生物多糖：一种来自自然的复杂结构","玻璃珠连接成链，借由重复的单元理解多糖。延伸阅读时区分原料研究和成品证据。"],["d2","一株铁皮石斛的科学之旅","分开看植物、提取物和最终配方，各自能回答什么问题？"],["d1","银耳的另一面：从餐桌到护肤实验室","从银耳的褶皱切入，聊聊食材和化妆品原料各自的研究路径。"],["b3","补水与保湿，原来是两件事","从一滴水在表面停留的时间说起，分别讨论水分、保湿剂与屏障。"],["d9","神经酰胺：认识肌肤屏障的脂质结构","沿着层叠薄膜的边缘，提出角质层脂质怎样排列的问题。"],["a4","发酵，如何走进现代护肤","从气泡的视觉联想走向发酵原料、发酵产物与成品配方的区别。"],["i6","水、乳、霜：为什么护肤品有不同的质地？","同一块玻璃上并排放置水滴、乳液和面霜，比较边缘、光泽和摊开的程度。"],["a7","早晨，给自己留出五分钟","从毛巾上的晨光开始，记下清洁到出门前最舒适的一段节奏。"],["g7","夜晚，是属于自己的时间","关掉消息提醒，读完这一页，再回到只属于自己的晚间护理。"],["i7","一朵荒野玫瑰的气味","让珊瑚粉色花瓣先入画，再问读者，哪一缕香气让你想起某一段夏天？"],["i8","木质香气里的片刻安宁","木纹、琥珀光与缓慢移动的影子，给清檀与乌木的香气一个看得见的场景。"],["b6","双手，记录着我们怎样生活","写下今天双手碰过的三件东西，从触感回到日常照料。"],["f3","轻装出发，带上刚刚好的护理","摊开旅行袋，只留下旅程里愿意每天使用的几样东西。"],["i9","跟着季节，调整肌肤的生活节奏","雾气留在玻璃上，针织衫又回到手边。把天气的变化和每天的肤感写在一起。"],["h8","取悦自己，是一件日常的小事","练习结束后换下舞鞋，听一听身体此刻想要什么。"]];
+const catalog=briefs.map(([id,title,caption],k)=>{
+ const n=Math.floor(k/8),code='ABC'[n]+'0'+(k%8+1);
+ return {...works.find(w=>w.id===id),code,title,caption,series:editions[n][0],en:null}
+});
+works.unshift(...editions.map(([title,en,palette,caption],n)=>({id:'i'+(n+1),title,en,palette,caption,cat:1,tags:'品牌型录 栏目封面 视觉识别',series:title})));
+sections.push(['品牌型录','book']);
+const editionBar=document.querySelector('#editions');
+let selected=0;
+const filters=['全部选题',...editions.map(e=>e[0]),...Object.keys(routes)];
+function group(){
+ if(!selected)return catalog;
+ if(selected<4)return catalog.slice((selected-1)*8,selected*8);
+ return routes[filters[selected]].map(i=>catalog[i])
+}
+function refreshEdition(){
+ editionBar.hidden=cat!==9;
+ document.querySelector('h1').textContent=cat===9?'品牌型录':'视觉档案';
+ document.querySelector('.heading span').textContent=cat===9?'EDITORIAL COLLECTION':'VISUAL ARCHIVE';
+ if(cat!==9)return;
+ editionBar.innerHTML='<div class="filterRow">'+filters.map((f,i)=>'<button aria-pressed="'+(i===selected)+'" data-filter="'+i+'">'+f+'</button>').join('')+'</div>'+
+ (selected>0&&selected<4?'<div class="chips">'+editions[selected-1][2].split(' ').map(h=>'<span><i style="background:#'+h+'"></i>#'+h.toUpperCase()+'</span>').join('')+'</div>':'');
+}
+editionBar.onclick=e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.filter;input.value='';draw()}};
+
+sections.push(['产品档案','bottle']);
+works.unshift(...[
+ ['j2','一池水光','水波 蒂芙尼蓝 水珠','阳光穿过浅水，白色软管斜靠在一道波纹上。','00b6b9 006e78 f0f6fb'],
+ ['j1','焕颜净润洁面膏','包装复刻 正面 100g','白色软管与外盒并置。银灰色品牌字下方，以蓝绿色标明中英文品名。','ffffff 52bbbb a8abad'],
+ ['j6','细沫之间','泡沫 微距 质地','贴近管身，看水珠和细泡在光里留下大小不同的圆。','eaf9fa 91dbdd ffffff'],
+ ['j3','石斛花开','铁皮石斛 茎提取物 植物','从配方中的铁皮石斛茎提取物出发，把带露的茎节与白花放在管身一侧。','354420 91ae45 f3f3e9'],
+ ['j8','日出之前','珊瑚粉 晨光 静物','一抹暖桃色衬出白色管身，也让那几行蓝绿色小字更清晰。','ffad92 ffe0c4 faf7f5'],
+ ['j5','银耳如雪','银耳多糖 银耳提取物 成分','银耳的半透明褶皱在淡紫色底面上舒展开，水珠停在边缘。','d3cbe5 f2dfc8 fbfafa'],
+ ['j4','晨间盥洗','毛巾 洗手台 日常','窗边的日光先照到毛巾的绒圈，再慢慢移向水池。','dbc8b2 fffaf4 b7a08c'],
+ ['j7','青透切面','玻璃 外盒 折射','隔着蓝绿色玻璃看包装，外盒上的横线与玻璃边缘相呼应。','36bfc4 c0f4f1 f5ffff'],
+ ['j9','掌心起泡','双手 洁面 使用方法','取适量洁面膏，在湿润的掌心揉开。轻轻画圈清洁面部，最后用清水洗净。','efc5ab f8f3ef c0e5e0']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'cleanser',series:'焕颜净润洁面膏'})));
+
+works.unshift(...[
+ ['k2','深碧悬光','墨绿 玻璃 折射','深碧色的玻璃球在白罐背后映出一圈光晕，一线绿光沿着罐底滑过。','003831 00c6af dfe8e7'],
+ ['k1','抗皱焕颜修护面霜','包装复刻 正面 50g','镜面银盖收住白罐的圆弧，蓝绿色的两行英文落在罐身中央。','ffffff a4aaae 009ca3'],
+ ['k3','奶冻留痕','质地 开盖 霜体','铺开的一抹白霜旁，罐口还留着一小截弯弯的霜尖。','ffffff f0efef bec4c8'],
+ ['k6','山茶初白','山茶籽油 白山茶 植物','从成分表里的山茶籽油得到灵感。白山茶在罐旁盛开，花蕊给画面添了一点金黄。','f4e5d6 364420 f8b332'],
+ ['k4','竖纹与弧线','蒂芙尼蓝 玻璃 光影','竖纹玻璃将蓝色的光切成细条，衬出白罐圆润的轮廓。','a7e9e9 40b7bf e6f7f7'],
+ ['k7','霞光入绢','粉绸 日出 晨光','太阳刚露出山脊，绸缎的褶皱里已经盛满了淡粉色的光。','e4b4a4 ffe2c7 f5eeee'],
+ ['k5','凝露成珠','复合神经酰胺 微距 成分意象','透明的细丝托起一颗颗露珠。以玻璃静物呼应成分主题，仅作视觉示意。','cfdff3 86a0bf fafcff'],
+ ['k8','一勺柔白','梳妆台 日常 取霜','窗前，银勺挑起一小弯面霜，勺尖的高光和霜体的弧线连在了一起。','e7c7ad fbf5ed 9d8068'],
+ ['k9','月照远山','东方美学 山水 夜色','月影在水里散开，远山隐入蓝雾。近处的银盖留住了一道月光。','16283e 576f8e f7efde']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'cream',series:'抗皱焕颜修护面霜'})));
+
+works.unshift(...[
+ ['m2','绣球花开','江南 绣球 湖畔','柳叶上的雨还没落尽。隔着一片蓝绣球，能望见对岸的白墙和拱桥。','86a6ee 88aba7 134d49'],
+ ['m1','生物多糖柔润手霜','包装复刻 花鸟 40g','金色品牌字、青绿色软管、黑色旋盖。小鸟朝左，尾羽落在花瓣之间。','00c9b8 f44279 181615'],
+ ['m3','花间一羽','花鸟 插画 局部','凑近看，鸟翼上有一排细密的褐色羽纹。印在管身上的花，和带露的花瓣挨在一起。','d52561 f7b5bd 00988c'],
+ ['m8','掌心暖阳','手部 随身 奶油黄','树影落在浅黄色的墙上，掌心里露出一角鲜明的青绿。','f4d79c 00c9ba f4cab0'],
+ ['m4','一抹花白','霜体 质地 花瓣','粉色底面上，乳白的霜体被推成一片细长的花瓣。','f3dcde fdfbf9 02baac'],
+ ['m5','石斛与银耳','铁皮石斛茎提取物 银耳多糖 成分','石斛茎节挺直，银耳的褶边层层舒展。两种原料的形态一同入画。','7f9954 f2f0df bcd5cb'],
+ ['m9','月洞门前','园林 东方美学 花枝','一枝粉花探过月洞门，白墙前的花影延伸到软管上的花鸟画里。','ece7df e984a1 69635f'],
+ ['m7','悬珠','透明质酸钠 玻璃 水珠','用悬在空中的玻璃珠表现水润感。圆台映出一只倒立的小鸟。','c5baeb e1e9ff 07bfb7'],
+ ['m6','随行巴黎','旅行 帆布包 明信片','草帽、明信片和一支手霜，装进同一个帆布包。','c4956b f4dace 00c8bb']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'hand',series:'生物多糖柔润手霜'})));
+
+works.unshift(...[
+ ['n2','浮光入水','气泡 水花 银白','瓶底刚刚触水，飞溅的水珠和半空中的气泡一同定格。','c4d3eb f9faff 7799b6'],
+ ['n1','生物多糖焕颜精华水','包装复刻 银盖 100mL','镜面银盖与半透明瓶身齐平。一道蓝绿色波纹绕过圆瓶，向右轻轻抬起。','e7ebed 12afbe 636f78'],
+ ['n3','一线成波','微距 波纹 水滴','小水珠像一枚枚放大镜，把瓶上的细线折成几段弧。','009bb4 ccd9e9 f3f7fc'],
+ ['n7','石斛凝露','石斛 银耳 成分','绿色茎节和银耳的白色褶边分列两侧，水珠顺着叶尖滑下。','638534 f4f0e8 a6c2b8'],
+ ['n4','涟漪之间','浅水 光斑 涟漪','一圈圈涟漪从瓶底向外推开，水面的亮斑和瓶身的波纹叠在一起。','4cacc2 9ddde3 f8ffff'],
+ ['n5','流动的纱','薄纱 淡紫 光影','把瓶身印着的曲线放大，化作一条从玻璃架后飘起的淡紫色纱带。','cfc6ec e5e0f7 9ba2d5'],
+ ['n6','山水留白','江南 山水 晨雾','清晨的湖面，远山一层比一层淡。一条小船从瓶身旁缓缓驶过。','a4b3c4 f4dcd3 4e6778'],
+ ['n8','晨妆时分','化妆棉 晨光 日常','木框镜前，白花刚开。摞好的化妆棉旁落着一小块阳光。','dbb896 f9e8d7 967154'],
+ ['n9','深蓝潮汐','深蓝 玻璃 浪花','玻璃弧线从瓶侧升起，在银盖上方卷成一道透明的浪。','042748 43b6dc e3f6ff']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'essence',series:'生物多糖焕颜精华水'})));
+
+works.unshift(...[
+ ['p2','水晶展台','外盒 独立袋 玻璃球','圆台与方台一高一低，玻璃球映出白色包装上的一丝蓝。','eef2f9 b4c3d6 009eb5'],
+ ['p1','生物多糖焕颜面膜','包装复刻 单片袋 28mL 五片装','把单片袋摆在外盒前，蓝绿色细线从一张白色平面延伸到另一张。','fcfcfc 00b7c1 53575c'],
+ ['p3','露珠之下','微距 波纹 水滴','一颗水珠停在波纹上，透过它，印刷的细线变得清晰而宽阔。','9bbad2 00a8be e8eef7'],
+ ['p5','石斛花影','石斛茎提取物 玻璃 植物','青绿的茎节与白花围着一片浅色玻璃，叶尖的水滴映出窗外的光。','729139 b6d0c5 f6f9ed'],
+ ['p4','薄如轻纱','膜布 纤维 质地','湿润的膜布搭在透明圆杆上，侧光照亮了纤维，也照亮了将落未落的一滴水。','d1ddf2 98a9bf f2f6fc'],
+ ['p8','银耳初雪','银耳多糖 白石 水面','银耳的褶边近乎透明，映在浅水里，和白色石面融在一起。','e5eff7 b8d5e8 e9dcca'],
+ ['p7','杏色午后','五片装 平铺 杏色','五张独立包装在杏色纸上依次展开，边缘的影子像打开的折扇。','f8bd92 edecf1 a36c52'],
+ ['p9','纸上青山','东方美学 剪纸 山水','包装上的波纹化作层层青山。近处是纸张的切边，远处是雾里的山脊。','2395a2 a3cdce f9fcfc'],
+ ['p6','一盏晚灯','卧室 睡前 日常','天光渐暗，床边的纸灯亮起来，白色面膜袋也染上一层暖色。','ffc888 96643d 252e47']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'mask',series:'生物多糖焕颜面膜'})));
+
+works.unshift(...[
+ ['q2','山茶映墙','白底红花 山茶 日光','墙上的叶影落向白色包装，石台边的山茶花和袋上的红花相映。','b52719 e8d9c3 54644a'],
+ ['q1','沁润柔肤面膜','双款复刻 28mL 花枝','同一款面膜的两种花色。并排看，花枝的方向和金线的位置遥相呼应。','f9f7f3 203650 c09a52'],
+ ['q3','月下花影','深蓝粉花 月夜 水面','水面映出蓝色的方袋，几片浅粉色花瓣浮在月光里。','162a44 e9afc6 f4f3ee'],
+ ['q4','金线描红','微距 描金 花纹','金色细线沿着花瓣弯曲，在叶片上分出细密的叶脉。','bd171a bc8e44 3d5141'],
+ ['q9','花间相遇','双款 静物 白玫瑰','两种花色一高一低，摆在暖色石台上。白玫瑰从两边探入画面。','b39273 f5ede3 23374c'],
+ ['q5','凝露成花','微距 水珠 粉花','水珠映出细碎的亮光，粉色花瓣的边缘在深蓝底色上显得格外通透。','21354f e9abc3 f3e7ed'],
+ ['q6','青枝白耳','石斛 银耳 成分','青翠的石斛茎和半透明的银耳分列两侧，玻璃台上散落着水珠。','80a166 f7edd8 96b6ae'],
+ ['q7','轻纱含水','膜布 水滴 质地','蓝色包装旁，湿润的白色膜布顺着玻璃台面起伏。','abc3db 213d59 edf5fc'],
+ ['q8','镜前时光','日常 梳妆台 暖光','镜里映着一朵红花，镜前是叠好的毛巾和今晚要用的面膜。','ae7346 f0dcca c34224']
+].map(([id,title,tags,caption,palette])=>({id,title,tags,caption,palette,cat:2,product:'soothing',series:'沁润柔肤面膜'})));
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const paths={book:'<path d="M12 6C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2v15"/>' ,
+all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+picture:'<rect x="3" y="3.5" width="18" height="17" rx="2"/><circle cx="8.5" cy="9" r="1.7"/><path d="m4 18 5-5 3.5 3.5M11 15l5-5 5 5"/>',
+bottle:'<path d="M9 7V2h6v5M8 7h8l2 3v10a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V10zM9.5 13h5M9.5 16h3"/>',
+shapes:'<circle cx="8.6" cy="14.6" r="6.2"/><path d="m14 2 8 8-8 8-8-8z"/>',
+face:'<path d="M17 21c-2-4-1-5 1-8a7 7 0 0 0-6-11c-3.8 0-6.3 2.2-6.4 6L3 12l2.7.8.4 3.2c.2 2.4 3.3 1.4 4.5 1l.6 4M8 9c1 1 2 1 3 0"/>',
+sun:'<circle cx="12" cy="12" r="4.6"/><path d="M12 1.7v2.5M12 19.8v2.5M1.7 12h2.5m15.6 0h2.5M4.7 4.7l1.8 1.8m11 11 1.8 1.8m0-14.6-1.8 1.8m-11 11-1.8 1.8"/>',
+lotus:'<path d="M12 19c-4-5-4.2-10 0-16 4.2 6 4 11 0 16Zm0 0C6 19 2 15 2 8c2.5.2 5 1.5 7 4m3 7c6 0 10-4 10-11-2.5.2-5 1.5-7 4M3 20c3 1.3 6 1.5 9-1 3 2.5 6 2.3 9 1"/>',
+lab:'<path d="M8 2h8m-6 0v7L4 19a1.5 1.5 0 0 0 1.5 2.3h13A1.5 1.5 0 0 0 20 19L14 9V2M7 14c4-2 6 2 10 0"/>',
+bookmark:'<path d="M5 21V4c0-1 .6-1.5 1.5-1.5h11C18.4 2.5 19 3 19 4v17l-7-4.5z"/>',
+info:'<circle cx="12" cy="12" r="9.4"/><path d="M12 11v5.5M12 7.4v.4"/>',
+search:'<circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.4 16.4 5 5"/>',
+close:'<path d="m5 5 14 14M19 5 5 19"/>',prev:'<path d="m15 5-7 7 7 7"/>',next:'<path d="m9 5 7 7-7 7"/>',
+expand:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>'
+};
+for(const n of [2,3])paths[n===3?'grid':'large']=Array.from({length:n*n},(_,i)=>'<rect x="'+(2+(i%n)*21/n)+'" y="'+(2+Math.floor(i/n)*21/n)+'" rx="0.9" width="'+(21/n-2)+'" height="'+(21/n-2)+'" fill="currentColor" stroke="none"/>').join('');
+function icon(id){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+paths[id]+'</svg>'}
+$$('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+$('.wave').innerHTML='<svg viewBox="0 0 280 164" fill="none" stroke="#7ecfc4" stroke-opacity=".32" stroke-width=".75">'+Array.from({length:27},(_,i)=>'<path d="M-15 '+(80+i*3)+' Q36 '+(30+i*5.4)+' 126 '+(91+i*2)+' T300 '+(10+i*5.7)+'"/>').join('')+'</svg>';
+let cat=0,items=[],index=0,favorites=new Set();
+try{favorites=new Set(JSON.parse(localStorage.getItem('alehes.saved')||'[]'))}catch(err){}
+const gallery=$('#gallery'),nav=$('nav'),detail=$('#detail'),empty=$('#empty'),input=$('input'),form=$('form');
+function matches(w,i){return i===0||(i===10&&w.product)||i===w.cat||(i===8&&favorites.has(w.id))}
+nav.innerHTML=sections.map(([label,symbol],i)=>(i===8?'<div class="rule"></div>':'')+'<button data-cat="'+i+'">'+icon(symbol)+label+'<b></b></button>').join('');
+for(const n of [9,10])nav.insertBefore(nav.querySelector('[data-cat="'+n+'"]'),nav.children[1]);
+function updateNav(){
+  $$('nav button').forEach(b=>{const i=+b.dataset.cat;
+    b.setAttribute('aria-pressed',i===cat);
+    b.querySelector('b').textContent=i===9?24:works.filter(w=>matches(w,i)).length;
+  });
+}
+function photo(w,lazy=false){
+  const poster=w.en?'<span class="poster"><strong>'+w.title+'</strong><small>'+w.en+'</small><em>ALEHES</em></span>':'';
+  return '<span class="photo '+w.id+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp" alt="'+w.title+' · '+w.tags+'">'+poster+'</span>';
+}
+function draw(){
+  const query=input.value.trim().toLowerCase();
+  refreshEdition();
+  $('#products').hidden=cat!==10;
+  for(const btn of skuButtons){
+    const key=btn.dataset.sku;
+    btn.setAttribute('aria-pressed',key===sku);
+    $('#'+key+'-card').hidden=cat!==10||!!query||sku!==key;
+  }
+  if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&(cat!==10||w.product===sku)&&query.split(/\s+/).every(word=>[productKeywords[w.product]||'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
+  updateNav();
+  $('#status').textContent=sections[cat][0]+'，'+items.length+' 幅作品';
+  gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>2)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
+  empty.hidden=!!items.length;
+  if(!items.length){
+    $('#empty i').innerHTML=icon(query?'search':'bookmark');
+    $('#empty h2').textContent=query?'没有找到相关作品':'还没有收藏作品';
+    $('#empty p').textContent=query?'试试「水」「花瓣」或「晨光」':'点开喜欢的图片，选择「收藏」即可保存在这里。';
+  }
+}
+function choose(i){
+  if(cat===10||i===10){try{history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:''))}catch(err){}}
+  selected=0;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
+  draw();window.scrollTo(0,0);nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
+}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.cat)};
+$('#empty button').onclick=()=>choose(0);
+$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('#about').onclick=()=>$('#intro').showModal();
+$('#openSearch').onclick=()=>{form.hidden=false;$('#openSearch').hidden=true;input.focus()};
+$('#clear').onclick=()=>{choose(cat);$('#openSearch').focus()};
+form.onsubmit=e=>{e.preventDefault();input.blur()};
+input.oninput=draw;
+input.onkeydown=e=>{if(e.key==='Escape')$('#clear').click()};
+function layout(n){
+  gallery.style.setProperty('--columns',n);
+  gallery.style.setProperty('--mobile',n===3?2:1);
+  $$('.layout button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===n));
+}
+$$('.layout button').forEach(b=>b.onclick=()=>layout(+b.dataset.size));
+function mark(){
+ const selected=favorites.has(items[index].id);
+ $('#save').classList.toggle('active',selected);
+ $('#save').setAttribute('aria-pressed',selected);
+ $('#save').innerHTML=icon('bookmark')+(selected?'已收藏':'收藏');
+}
+function show(i){
+ index=(i+items.length)%items.length;
+ const w=items[index];
+ $('#art').innerHTML=photo(w);
+ $('#category').textContent=(w.code||sections[w.cat][0])+'  /  '+w.series;
+ $('#title').textContent=w.title;
+ $('#caption').textContent=w.caption;
+ $('#tags').textContent=w.tags.split(' ').map(s=>'#'+s).join(' ');
+ $('#color').innerHTML=w.palette.split(' ').map(hex=>'<i style="background:#'+hex+'" title="#'+hex.toUpperCase()+'" aria-label="配色 #'+hex+'"></i>').join('');
+ $('#seeProduct').hidden=!w.product||cat===10;
+ $('#note').textContent=w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
+ $('#pos').textContent=(index+1)+' / '+items.length;
+ $('#prev').hidden=$('#next').hidden=items.length<2;
+ mark();
+ if(!detail.open)detail.showModal();
+ detail.scrollTop=0;
+}
+gallery.onclick=e=>{const b=e.target.closest('.tile');if(b)show(+b.dataset.index)};
+$('#save').onclick=()=>{
+ const id=items[index].id;
+ if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ try{localStorage.setItem('alehes.saved',JSON.stringify([...favorites]))}catch(err){}
+ mark();updateNav();
+};
+detail.onclose=()=>{
+  if(jumpTo){sku=jumpTo;jumpTo=null;choose(10);return}
+  if(!items[index])return;const id=items[index].id;
+  draw();const i=items.findIndex(w=>w.id===id);
+  const tile=gallery.children[i<0?0:i];if(tile)tile.focus({preventScroll:true});
+};
+$('#next').onclick=()=>show(index+1);
+$('#prev').onclick=()=>show(index-1);
+$$('dialog').forEach(d=>{
+  d.querySelector('.close').onclick=()=>d.close();
+  d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+});
+document.addEventListener('keydown',e=>{
+ if(detail.open){if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
+ else if(!$('#intro').open&&e.key==='/'&&document.activeElement!==input){e.preventDefault();$('#openSearch').click()}
+});
+let x,y;
+$('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+$('#art').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index-Math.sign(dx))};
+const skuButtons=$$('#products button');
+const productKeywords={
+ cleanser:'001 焕颜净润洁面膏 100g renewal hydrating cleanser',
+ cream:'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺',
+ soothing:'006 沁润柔肤面膜 28ml hydra-soothing facial mask 红花 蓝底 粉花 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 甘草酸二钾 尿囊素',
+ mask:'005 面膜 28ml 5片 生物多糖焕颜面膜 bio-polysaccharides facial mask 二裂酵母发酵产物溶胞产物 透明质酸钠 铁皮石斛茎提取物 羟乙基纤维素 银耳多糖',
+ essence:'004 精华水 100ml 生物多糖焕颜精华水 bio-polysaccharides essence lotion 半乳糖酵母样菌发酵产物滤液 透明质酸钠 铁皮石斛茎提取物 羟乙基纤维素 银耳多糖',
+ hand:'003 手霜 护手霜 40g 手部护理 花鸟 bio-polysaccharides nourishing hand cream'
+};
+let sku='soothing',jumpTo=null;
+for(const btn of skuButtons){
+ if(location.hash==='#'+btn.dataset.sku){sku=btn.dataset.sku;cat=10}
+ btn.onclick=()=>{sku=btn.dataset.sku;choose(10)};
+}
+$$('.pack').forEach(btn=>btn.onclick=()=>show(items.findIndex(w=>w.id===btn.dataset.image)));
+$('#seeProduct').onclick=()=>{jumpTo=items[index].product;detail.close()};
+draw();
+
+window.addEventListener('hashchange',function(){
+ const key=location.hash.slice(1);
+ if(detail.open)detail.close();
+ if(Object.prototype.hasOwnProperty.call(productKeywords,key)){sku=key;choose(10)}
+ else if(!key)choose(0);
+});
+
+</script><script>var grid=document.getElementById("gallery");if(!grid.children.length&&!document.querySelector("#empty:not([hidden])"))grid.innerHTML=document.getElementById("basic").innerHTML;</script><noscript><style>#gallery{display:grid}</style><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><a class="tile" href="images/q2.webp"><span class="photo"><img loading="lazy" src="images/q2.webp" alt="山茶映墙"></span></a><a class="tile" href="images/q1.webp"><span class="photo"><img loading="lazy" src="images/q1.webp" alt="沁润柔肤面膜"></span></a><a class="tile" href="images/q3.webp"><span class="photo"><img loading="lazy" src="images/q3.webp" alt="月下花影"></span></a><a class="tile" href="images/q4.webp"><span class="photo"><img loading="lazy" src="images/q4.webp" alt="金线描红"></span></a><a class="tile" href="images/q9.webp"><span class="photo"><img loading="lazy" src="images/q9.webp" alt="花间相遇"></span></a><a class="tile" href="images/q5.webp"><span class="photo"><img loading="lazy" src="images/q5.webp" alt="凝露成花"></span></a><a class="tile" href="images/q6.webp"><span class="photo"><img loading="lazy" src="images/q6.webp" alt="青枝白耳"></span></a><a class="tile" href="images/q7.webp"><span class="photo"><img loading="lazy" src="images/q7.webp" alt="轻纱含水"></span></a><a class="tile" href="images/q8.webp"><span class="photo"><img loading="lazy" src="images/q8.webp" alt="镜前时光"></span></a><a class="tile" href="images/p2.webp"><span class="photo"><img loading="lazy" src="images/p2.webp" alt="水晶展台"></span></a><a class="tile" href="images/p1.webp"><span class="photo"><img loading="lazy" src="images/p1.webp" alt="生物多糖焕颜面膜"></span></a><a class="tile" href="images/p3.webp"><span class="photo"><img loading="lazy" src="images/p3.webp" alt="露珠之下"></span></a><a class="tile" href="images/p5.webp"><span class="photo"><img loading="lazy" src="images/p5.webp" alt="石斛花影"></span></a><a class="tile" href="images/p4.webp"><span class="photo"><img loading="lazy" src="images/p4.webp" alt="薄如轻纱"></span></a><a class="tile" href="images/p8.webp"><span class="photo"><img loading="lazy" src="images/p8.webp" alt="银耳初雪"></span></a><a class="tile" href="images/p7.webp"><span class="photo"><img loading="lazy" src="images/p7.webp" alt="杏色午后"></span></a><a class="tile" href="images/p9.webp"><span class="photo"><img loading="lazy" src="images/p9.webp" alt="纸上青山"></span></a><a class="tile" href="images/p6.webp"><span class="photo"><img loading="lazy" src="images/p6.webp" alt="一盏晚灯"></span></a><a class="tile" href="images/n2.webp"><span class="photo"><img loading="lazy" src="images/n2.webp" alt="浮光入水"></span></a><a class="tile" href="images/n1.webp"><span class="photo"><img loading="lazy" src="images/n1.webp" alt="生物多糖焕颜精华水"></span></a><a class="tile" href="images/n3.webp"><span class="photo"><img loading="lazy" src="images/n3.webp" alt="一线成波"></span></a><a class="tile" href="images/n7.webp"><span class="photo"><img loading="lazy" src="images/n7.webp" alt="石斛凝露"></span></a><a class="tile" href="images/n4.webp"><span class="photo"><img loading="lazy" src="images/n4.webp" alt="涟漪之间"></span></a><a class="tile" href="images/n5.webp"><span class="photo"><img loading="lazy" src="images/n5.webp" alt="流动的纱"></span></a><a class="tile" href="images/n6.webp"><span class="photo"><img loading="lazy" src="images/n6.webp" alt="山水留白"></span></a><a class="tile" href="images/n8.webp"><span class="photo"><img loading="lazy" src="images/n8.webp" alt="晨妆时分"></span></a><a class="tile" href="images/n9.webp"><span class="photo"><img loading="lazy" src="images/n9.webp" alt="深蓝潮汐"></span></a><a class="tile" href="images/m2.webp"><span class="photo"><img loading="lazy" src="images/m2.webp" alt="绣球花开"></span></a><a class="tile" href="images/m1.webp"><span class="photo"><img loading="lazy" src="images/m1.webp" alt="生物多糖柔润手霜"></span></a><a class="tile" href="images/m3.webp"><span class="photo"><img loading="lazy" src="images/m3.webp" alt="花间一羽"></span></a><a class="tile" href="images/m8.webp"><span class="photo"><img loading="lazy" src="images/m8.webp" alt="掌心暖阳"></span></a><a class="tile" href="images/m4.webp"><span class="photo"><img loading="lazy" src="images/m4.webp" alt="一抹花白"></span></a><a class="tile" href="images/m5.webp"><span class="photo"><img loading="lazy" src="images/m5.webp" alt="石斛与银耳"></span></a><a class="tile" href="images/m9.webp"><span class="photo"><img loading="lazy" src="images/m9.webp" alt="月洞门前"></span></a><a class="tile" href="images/m7.webp"><span class="photo"><img loading="lazy" src="images/m7.webp" alt="悬珠"></span></a><a class="tile" href="images/m6.webp"><span class="photo"><img loading="lazy" src="images/m6.webp" alt="随行巴黎"></span></a><a class="tile" href="images/k2.webp"><span class="photo"><img loading="lazy" src="images/k2.webp" alt="深碧悬光"></span></a><a class="tile" href="images/k1.webp"><span class="photo"><img loading="lazy" src="images/k1.webp" alt="抗皱焕颜修护面霜"></span></a><a class="tile" href="images/k3.webp"><span class="photo"><img loading="lazy" src="images/k3.webp" alt="奶冻留痕"></span></a><a class="tile" href="images/k6.webp"><span class="photo"><img loading="lazy" src="images/k6.webp" alt="山茶初白"></span></a><a class="tile" href="images/k4.webp"><span class="photo"><img loading="lazy" src="images/k4.webp" alt="竖纹与弧线"></span></a><a class="tile" href="images/k7.webp"><span class="photo"><img loading="lazy" src="images/k7.webp" alt="霞光入绢"></span></a><a class="tile" href="images/k5.webp"><span class="photo"><img loading="lazy" src="images/k5.webp" alt="凝露成珠"></span></a><a class="tile" href="images/k8.webp"><span class="photo"><img loading="lazy" src="images/k8.webp" alt="一勺柔白"></span></a><a class="tile" href="images/k9.webp"><span class="photo"><img loading="lazy" src="images/k9.webp" alt="月照远山"></span></a><a class="tile" href="images/j2.webp"><span class="photo"><img loading="lazy" src="images/j2.webp" alt="一池水光"></span></a><a class="tile" href="images/j1.webp"><span class="photo"><img loading="lazy" src="images/j1.webp" alt="焕颜净润洁面膏"></span></a><a class="tile" href="images/j6.webp"><span class="photo"><img loading="lazy" src="images/j6.webp" alt="细沫之间"></span></a><a class="tile" href="images/j3.webp"><span class="photo"><img loading="lazy" src="images/j3.webp" alt="石斛花开"></span></a><a class="tile" href="images/j8.webp"><span class="photo"><img loading="lazy" src="images/j8.webp" alt="日出之前"></span></a><a class="tile" href="images/j5.webp"><span class="photo"><img loading="lazy" src="images/j5.webp" alt="银耳如雪"></span></a><a class="tile" href="images/j4.webp"><span class="photo"><img loading="lazy" src="images/j4.webp" alt="晨间盥洗"></span></a><a class="tile" href="images/j7.webp"><span class="photo"><img loading="lazy" src="images/j7.webp" alt="青透切面"></span></a><a class="tile" href="images/j9.webp"><span class="photo"><img loading="lazy" src="images/j9.webp" alt="掌心起泡"></span></a><a class="tile" href="images/i1.webp"><span class="photo"><img loading="lazy" src="images/i1.webp" alt="感知之美"></span></a><a class="tile" href="images/i2.webp"><span class="photo"><img loading="lazy" src="images/i2.webp" alt="肌肤解码"></span></a><a class="tile" href="images/i3.webp"><span class="photo"><img loading="lazy" src="images/i3.webp" alt="日常有光"></span></a><a class="tile" href="images/i7.webp"><span class="photo"><img loading="lazy" src="images/i7.webp" alt="荒野玫瑰"></span></a><a class="tile" href="images/i5.webp"><span class="photo"><img loading="lazy" src="images/i5.webp" alt="层间的光"></span></a><a class="tile" href="images/i8.webp"><span class="photo"><img loading="lazy" src="images/i8.webp" alt="琥珀色的木香"></span></a><a class="tile" href="images/i4.webp"><span class="photo"><img loading="lazy" src="images/i4.webp" alt="玻璃之链"></span></a><a class="tile" href="images/i9.webp"><span class="photo"><img loading="lazy" src="images/i9.webp" alt="雾窗与针织物"></span></a><a class="tile" href="images/i6.webp"><span class="photo"><img loading="lazy" src="images/i6.webp" alt="水、乳、霜"></span></a><a class="tile" href="images/e1.webp"><span class="photo"><img loading="lazy" src="images/e1.webp" alt="水面绽开"></span></a><a class="tile" href="images/e3.webp"><span class="photo"><img loading="lazy" src="images/e3.webp" alt="扇底生风"></span></a><a class="tile" href="images/g2.webp"><span class="photo"><img loading="lazy" src="images/g2.webp" alt="推开的轨迹"></span></a><a class="tile" href="images/e5.webp"><span class="photo"><img loading="lazy" src="images/e5.webp" alt="天光初醒"></span></a><a class="tile" href="images/f2.webp"><span class="photo"><img loading="lazy" src="images/f2.webp" alt="橙色交点"></span></a><a class="tile" href="images/g9.webp"><span class="photo"><img loading="lazy" src="images/g9.webp" alt="一窗枫色"></span></a><a class="tile" href="images/e7.webp"><span class="photo"><img loading="lazy" src="images/e7.webp" alt="水声先醒来"></span></a><a class="tile" href="images/g3.webp"><span class="photo"><img loading="lazy" src="images/g3.webp" alt="水珠滑过眉骨"></span></a><a class="tile" href="images/f5.webp"><span class="photo"><img loading="lazy" src="images/f5.webp" alt="搅拌之后"></span></a><a class="tile" href="images/g4.webp"><span class="photo"><img loading="lazy" src="images/g4.webp" alt="竹间一线光"></span></a><a class="tile" href="images/f4.webp"><span class="photo"><img loading="lazy" src="images/f4.webp" alt="停一停"></span></a><a class="tile" href="images/f3.webp"><span class="photo"><img loading="lazy" src="images/f3.webp" alt="出门前的三件事"></span></a><a class="tile" href="images/f8.webp"><span class="photo"><img loading="lazy" src="images/f8.webp" alt="朱砂的褶皱"></span></a><a class="tile" href="images/e2.webp"><span class="photo"><img loading="lazy" src="images/e2.webp" alt="抬头的那一刻"></span></a><a class="tile" href="images/e4.webp"><span class="photo"><img loading="lazy" src="images/e4.webp" alt="一片芦荟的剖面"></span></a><a class="tile" href="images/e6.webp"><span class="photo"><img loading="lazy" src="images/e6.webp" alt="杏色日晷"></span></a><a class="tile" href="images/g5.webp"><span class="photo"><img loading="lazy" src="images/g5.webp" alt="贝壳里的晨曦"></span></a><a class="tile" href="images/h1.webp"><span class="photo"><img loading="lazy" src="images/h1.webp" alt="空出一片天"></span></a><a class="tile" href="images/f9.webp"><span class="photo"><img loading="lazy" src="images/f9.webp" alt="从一粒燕麦开始"></span></a><a class="tile" href="images/h5.webp"><span class="photo"><img loading="lazy" src="images/h5.webp" alt="水巷里的两点红"></span></a><a class="tile" href="images/e9.webp"><span class="photo"><img loading="lazy" src="images/e9.webp" alt="天空的背面"></span></a><a class="tile" href="images/h8.webp"><span class="photo"><img loading="lazy" src="images/h8.webp" alt="下课以后"></span></a><a class="tile" href="images/h4.webp"><span class="photo"><img loading="lazy" src="images/h4.webp" alt="水色三重奏"></span></a><a class="tile" href="images/g1.webp"><span class="photo"><img loading="lazy" src="images/g1.webp" alt="茶汤入盏"></span></a><a class="tile" href="images/h2.webp"><span class="photo"><img loading="lazy" src="images/h2.webp" alt="离开管口的一秒"></span></a><a class="tile" href="images/f6.webp"><span class="photo"><img loading="lazy" src="images/f6.webp" alt="一环青玉"></span></a><a class="tile" href="images/h3.webp"><span class="photo"><img loading="lazy" src="images/h3.webp" alt="晾一件白衬衫"></span></a><a class="tile" href="images/g6.webp"><span class="photo"><img loading="lazy" src="images/g6.webp" alt="剖开一颗柑橘"></span></a><a class="tile" href="images/e8.webp"><span class="photo"><img loading="lazy" src="images/e8.webp" alt="并排的两种流动"></span></a><a class="tile" href="images/f7.webp"><span class="photo"><img loading="lazy" src="images/f7.webp" alt="蓝夜留白"></span></a><a class="tile" href="images/g8.webp"><span class="photo"><img loading="lazy" src="images/g8.webp" alt="夜色有声"></span></a><a class="tile" href="images/g7.webp"><span class="photo"><img loading="lazy" src="images/g7.webp" alt="读完这一页"></span></a><a class="tile" href="images/h6.webp"><span class="photo"><img loading="lazy" src="images/h6.webp" alt="两种太阳色"></span></a><a class="tile" href="images/h7.webp"><span class="photo"><img loading="lazy" src="images/h7.webp" alt="一盏纸月"></span></a><a class="tile" href="images/h9.webp"><span class="photo"><img loading="lazy" src="images/h9.webp" alt="风从草尖来"></span></a><a class="tile" href="images/a1.webp"><span class="photo"><img loading="lazy" src="images/a1.webp" alt="水光之间"></span></a><a class="tile" href="images/a2.webp"><span class="photo"><img loading="lazy" src="images/a2.webp" alt="肌肤有自己的语言"></span></a><a class="tile" href="images/a3.webp"><span class="photo"><img loading="lazy" src="images/a3.webp" alt="白荷初绽"></span></a><a class="tile" href="images/a4.webp"><span class="photo"><img loading="lazy" src="images/a4.webp" alt="凝露中的气泡"></span></a><a class="tile" href="images/b2.webp"><span class="photo"><img loading="lazy" src="images/b2.webp" alt="先听见自己"></span></a><a class="tile" href="images/a5.webp"><span class="photo"><img loading="lazy" src="images/a5.webp" alt="蜜桃色的午后"></span></a><a class="tile" href="images/a6.webp"><span class="photo"><img loading="lazy" src="images/a6.webp" alt="竹影入室"></span></a><a class="tile" href="images/b3.webp"><span class="photo"><img loading="lazy" src="images/b3.webp" alt="一滴的尺度"></span></a><a class="tile" href="images/b1.webp"><span class="photo"><img loading="lazy" src="images/b1.webp" alt="晨起，挽发"></span></a><a class="tile" href="images/b5.webp"><span class="photo"><img loading="lazy" src="images/b5.webp" alt="一抹橘红"></span></a><a class="tile" href="images/c8.webp"><span class="photo"><img loading="lazy" src="images/c8.webp" alt="双色相逢"></span></a><a class="tile" href="images/b9.webp"><span class="photo"><img loading="lazy" src="images/b9.webp" alt="让光慢下来"></span></a><a class="tile" href="images/a7.webp"><span class="photo"><img loading="lazy" src="images/a7.webp" alt="早晨，留出五分钟"></span></a><a class="tile" href="images/c5.webp"><span class="photo"><img loading="lazy" src="images/c5.webp" alt="细看晶体"></span></a><a class="tile" href="images/c4.webp"><span class="photo"><img loading="lazy" src="images/c4.webp" alt="柿子熟了"></span></a><a class="tile" href="images/c3.webp"><span class="photo"><img loading="lazy" src="images/c3.webp" alt="触感的距离"></span></a><a class="tile" href="images/c6.webp"><span class="photo"><img loading="lazy" src="images/c6.webp" alt="柔的形状"></span></a><a class="tile" href="images/b4.webp"><span class="photo"><img loading="lazy" src="images/b4.webp" alt="银色回响"></span></a><a class="tile" href="images/b7.webp"><span class="photo"><img loading="lazy" src="images/b7.webp" alt="荷叶留珠"></span></a><a class="tile" href="images/b8.webp"><span class="photo"><img loading="lazy" src="images/b8.webp" alt="油相观察"></span></a><a class="tile" href="images/d4.webp"><span class="photo"><img loading="lazy" src="images/d4.webp" alt="循着海风"></span></a><a class="tile" href="images/c1.webp"><span class="photo"><img loading="lazy" src="images/c1.webp" alt="倒映的山"></span></a><a class="tile" href="images/d3.webp"><span class="photo"><img loading="lazy" src="images/d3.webp" alt="蓝调正午"></span></a><a class="tile" href="images/d5.webp"><span class="photo"><img loading="lazy" src="images/d5.webp" alt="山茶一枝"></span></a><a class="tile" href="images/a9.webp"><span class="photo"><img loading="lazy" src="images/a9.webp" alt="乳霜的弧线"></span></a><a class="tile" href="images/d7.webp"><span class="photo"><img loading="lazy" src="images/d7.webp" alt="带走一片晴空"></span></a><a class="tile" href="images/a8.webp"><span class="photo"><img loading="lazy" src="images/a8.webp" alt="流动的秩序"></span></a><a class="tile" href="images/c7.webp"><span class="photo"><img loading="lazy" src="images/c7.webp" alt="镜前的早晨"></span></a><a class="tile" href="images/d9.webp"><span class="photo"><img loading="lazy" src="images/d9.webp" alt="薄膜虹彩"></span></a><a class="tile" href="images/d1.webp"><span class="photo"><img loading="lazy" src="images/d1.webp" alt="银耳的另一面"></span></a><a class="tile" href="images/c2.webp"><span class="photo"><img loading="lazy" src="images/c2.webp" alt="雪线之上"></span></a><a class="tile" href="images/d8.webp"><span class="photo"><img loading="lazy" src="images/d8.webp" alt="一碗清寂"></span></a><a class="tile" href="images/d6.webp"><span class="photo"><img loading="lazy" src="images/d6.webp" alt="光的切面"></span></a><a class="tile" href="images/b6.webp"><span class="photo"><img loading="lazy" src="images/b6.webp" alt="双手的片刻"></span></a><a class="tile" href="images/d2.webp"><span class="photo"><img loading="lazy" src="images/d2.webp" alt="一株石斛"></span></a><a class="tile" href="images/c9.webp"><span class="photo"><img loading="lazy" src="images/c9.webp" alt="回到自己的尺度"></span></a></div></noscript></body></html>

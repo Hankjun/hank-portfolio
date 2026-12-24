@@ -19,7 +19,7 @@ function icon(id){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none
 $$('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
 $('.wave').innerHTML='<svg viewBox="0 0 280 164" fill="none" stroke="#7ecfc4" stroke-opacity=".32" stroke-width=".75">'+Array.from({length:27},(_,i)=>'<path d="M-15 '+(80+i*3)+' Q36 '+(30+i*5.4)+' 126 '+(91+i*2)+' T300 '+(10+i*5.7)+'"/>').join('')+'</svg>';
 let cat=0,items=[],index=0,favorites=new Set();
-try{favorites=new Set(JSON.parse(localStorage.getItem('alehes.saved')||'[]'))}catch{}
+try{favorites=new Set(JSON.parse(localStorage.getItem('alehes.saved')||'[]'))}catch(err){}
 const gallery=$('#gallery'),nav=$('nav'),detail=$('#detail'),empty=$('#empty'),input=$('input'),form=$('form');
 function matches(w,i){return i===0||(i===10&&w.product)||i===w.cat||(i===8&&favorites.has(w.id))}
 nav.innerHTML=sections.map(([label,symbol],i)=>(i===8?'<div class="rule"></div>':'')+'<button data-cat="'+i+'">'+icon(symbol)+label+'<b></b></button>').join('');
@@ -46,7 +46,7 @@ function draw(){
   if(cat===10){$('h1').textContent='产品档案';$('.heading span').textContent='PRODUCT ARCHIVE'}items=(cat===9?group():works).filter(w=>(cat===9||matches(w,cat))&&(cat!==10||w.product===sku)&&query.split(/\s+/).every(word=>[productKeywords[w.product]||'',w.code,w.title,w.en,w.tags,w.caption,w.series,sections[w.cat][0],'ALEHES 爱俐海斯'].join(' ').toLowerCase().includes(word)));
   updateNav();
   $('#status').textContent=sections[cat][0]+'，'+items.length+' 幅作品';
-  gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>8)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
+  gallery.innerHTML=items.map((w,i)=>'<button class="tile" data-index="'+i+'" aria-label="查看'+w.title+'">'+photo(w,i>2)+(w.code?'<span class="legend"><b>'+w.code+'</b>'+w.title+'</span>':'')+'<span class="overlay">'+w.title+icon('expand')+'</span>'+(favorites.has(w.id)?'<span class="saved">'+icon('bookmark')+'</span>':'')+'</button>').join('');
   empty.hidden=!!items.length;
   if(!items.length){
     $('#empty i').innerHTML=icon(query?'search':'bookmark');
@@ -55,7 +55,7 @@ function draw(){
   }
 }
 function choose(i){
-  if(cat===10||i===10)history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:''));
+  if(cat===10||i===10){try{history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:''))}catch(err){}}
   selected=0;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
   draw();window.scrollTo(0,0);nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
 }
@@ -101,14 +101,14 @@ gallery.onclick=e=>{const b=e.target.closest('.tile');if(b)show(+b.dataset.index
 $('#save').onclick=()=>{
  const id=items[index].id;
  if(favorites.has(id))favorites.delete(id);else favorites.add(id);
- try{localStorage.setItem('alehes.saved',JSON.stringify([...favorites]))}catch{}
+ try{localStorage.setItem('alehes.saved',JSON.stringify([...favorites]))}catch(err){}
  mark();updateNav();
 };
 detail.onclose=()=>{
   if(jumpTo){sku=jumpTo;jumpTo=null;choose(10);return}
-  const id=items[index].id;
+  if(!items[index])return;const id=items[index].id;
   draw();const i=items.findIndex(w=>w.id===id);
-  gallery.children[i<0?0:i]?.focus({preventScroll:true});
+  const tile=gallery.children[i<0?0:i];if(tile)tile.focus({preventScroll:true});
 };
 $('#next').onclick=()=>show(index+1);
 $('#prev').onclick=()=>show(index-1);
@@ -140,3 +140,10 @@ for(const btn of skuButtons){
 $$('.pack').forEach(btn=>btn.onclick=()=>show(items.findIndex(w=>w.id===btn.dataset.image)));
 $('#seeProduct').onclick=()=>{jumpTo=items[index].product;detail.close()};
 draw();
+
+window.addEventListener('hashchange',function(){
+ const key=location.hash.slice(1);
+ if(detail.open)detail.close();
+ if(Object.prototype.hasOwnProperty.call(productKeywords,key)){sku=key;choose(10)}
+ else if(!key)choose(0);
+});
