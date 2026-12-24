@@ -127,9 +127,12 @@ const skuButtons=$$('#products button');
 const productKeywords={
  cleanser:'001 焕颜净润洁面膏 100g renewal hydrating cleanser',
  cream:'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺',
+ soothing:'006 沁润柔肤面膜 28ml hydra-soothing facial mask 红花 蓝底 粉花 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 甘草酸二钾 尿囊素',
+ mask:'005 面膜 28ml 5片 生物多糖焕颜面膜 bio-polysaccharides facial mask 二裂酵母发酵产物溶胞产物 透明质酸钠 铁皮石斛茎提取物 羟乙基纤维素 银耳多糖',
+ essence:'004 精华水 100ml 生物多糖焕颜精华水 bio-polysaccharides essence lotion 半乳糖酵母样菌发酵产物滤液 透明质酸钠 铁皮石斛茎提取物 羟乙基纤维素 银耳多糖',
  hand:'003 手霜 护手霜 40g 手部护理 花鸟 bio-polysaccharides nourishing hand cream'
 };
-let sku='hand',jumpTo=null;
+let sku='soothing',jumpTo=null;
 for(const btn of skuButtons){
  if(location.hash==='#'+btn.dataset.sku){sku=btn.dataset.sku;cat=10}
  btn.onclick=()=>{sku=btn.dataset.sku;choose(10)};

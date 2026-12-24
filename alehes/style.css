@@ -160,5 +160,14 @@ dialog p{margin:9px 0;line-height:1.7}
 
 #products button{letter-spacing:.03em}@media(max-width:420px){#products button{font-size:12px;letter-spacing:0;padding:7px}}
 
-#hand-card{background:#f0faf7}#hand-card .spec small{color:#08736d}@media(max-width:680px){#products{display:grid;grid-template-columns:repeat(3,1fr)}#products button{white-space:pre-line;line-height:1.6;border-radius:8px;padding:7px 2px;font-size:clamp(11px,2.85vw,13px);word-break:keep-all}#products button::first-line{font-size:10px}}
-#products button{gap:6px}@media(max-width:680px){#products button{flex-direction:column;gap:0}#products button span{font-size:10px;letter-spacing:.1em}}
+#hand-card{background:#f0faf7}#hand-card .spec small{color:#08736d}@media(max-width:680px){#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#products button{white-space:pre-line;line-height:1.6;border-radius:8px;padding:7px 2px;font-size:clamp(11px,2.85vw,13px);word-break:keep-all}#products button::first-line{font-size:10px}}
+#products button{gap:6px}@media(max-width:680px){#products button{gap:6px;font-size:clamp(11px,3vw,14px)}#products button span{font-size:10px;letter-spacing:.1em}}
+
+#essence-card{background:linear-gradient(145deg,#fbfcfd,#e9f7fa)}#essence-card .spec small{color:#126975}
+
+#mask-card{background:#eff9f9}#products button{font-variant-numeric:tabular-nums}@media(max-width:680px){#products button:last-child:nth-child(odd){grid-column:1/-1}}
+
+#soothing-card{background:#faf6f1}#soothing-card .spec small,#soothing-card .spec h2+div{color:#825e2b}#soothing-card details{border-color:#e4dacc}@media(min-width:681px) and (max-width:1380px){#products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#products button{padding:7px 3px;font-size:13px}}
+.tile .q6 img{object-position:60% center}.tile .q7 img{object-position:27% center}.tile .q8 img{object-position:52% center}.tile .q9 img{object-fit:contain;background:#f5ede2}
+#art .photo:is(.q6,.q7,.q8,.q9){aspect-ratio:880/436}
+#art .photo:is(.q6,.q7,.q8,.q9) img{object-fit:contain}
