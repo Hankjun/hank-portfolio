@@ -54,10 +54,10 @@ function draw(){
     $('#empty p').textContent=query?'试试「水」「花瓣」或「晨光」':'点开喜欢的图片，选择「收藏」即可保存在这里。';
   }
 }
-function choose(i){
+function choose(i,section=0){
   if(cat===10||i===10){try{history.replaceState(null,'',location.href.split('#')[0]+(i===10?'#'+sku:''))}catch(err){}}
-  selected=0;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
-  draw();window.scrollTo(0,0);nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
+  selected=section;cat=i;input.value='';form.hidden=true;$('#openSearch').hidden=false;
+  draw();$('#archive').scrollIntoView({block:'start'});nav.querySelector('[aria-pressed=true]').scrollIntoView({behavior:'auto',block:'nearest',inline:'nearest'});
 }
 nav.onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.cat)};
 $('#empty button').onclick=()=>choose(0);
@@ -145,5 +145,228 @@ window.addEventListener('hashchange',function(){
  const key=location.hash.slice(1);
  if(detail.open)detail.close();
  if(Object.prototype.hasOwnProperty.call(productKeywords,key)){sku=key;choose(10)}
- else if(!key)choose(0);
+ else if(!key){choose(0);window.scrollTo(0,0)}
 });
+
+if(cat===10)$('#archive').scrollIntoView();
+function studio(canvas){
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+ if(!gl)return null;
+ const p=gl.createProgram();
+ function shader(k,src){
+   const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   gl.attachShader(p,s);
+ }
+ shader(gl.VERTEX_SHADER,`
+ attribute vec2 uv;
+ uniform vec3 scale, spin, shift;
+ uniform vec2 size;
+ uniform float ring;
+ varying vec3 n,v;
+ mat2 r(float t){return mat2(cos(t),sin(t),-sin(t),cos(t));}
+ vec3 turn(vec3 a){
+  a.yz=r(spin.x)*a.yz;a.xz=r(spin.y)*a.xz;a.xy=r(spin.z)*a.xy;return a;
+ }
+ void main(){
+  float a=uv.x*6.283185,b=ring>0.?uv.y*6.283185:(uv.y-.5)*3.14159265;
+  vec3 norm=vec3(cos(a)*cos(b),sin(a)*cos(b),sin(b));
+  vec3 pt=vec3(cos(a),sin(a),0.)*ring+scale*norm;
+  v=turn(pt)+shift;
+  n=turn(normalize(norm/scale));
+  gl_Position=vec4(v.xy*size,-v.z*.29,1.-v.z*.065);
+ }`);
+ shader(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying vec3 n,v;
+ uniform vec3 tint;
+ uniform float time;
+ float box(float p,float w,float f){return 1.-smoothstep(w,w+f,abs(p));}
+ float glow(float x,float y){return exp(-x*x*y);}
+ void main(){
+   vec3 N=normalize(n), V=normalize(vec3(-v.xy*.065,1.));
+   float c=abs(dot(N,V));
+   vec3 R=reflect(-V,N);
+   float u=R.x+.32*R.y+.17*R.z+.08*sin(time*.62+v.y*4.);
+   float h=R.y-.23*R.x+.13*sin(v.x*3.+time*.48);
+   float fres=pow(1.-c,3.);
+   vec3 col=mix(tint,vec3(1.),.19+.42*c+.10*R.y);
+   float line=h+.49+.23*sin(2.8*u+time*.28);
+   float band=box(line,.11,.26);
+   col=mix(col,tint*.69,.68*band);
+   col=mix(col,tint*.3,.75*box(u-.82,.014,.095)*smoothstep(.0,.8,-R.z));
+   col=mix(col,tint*.3,.55*box(u+.9,.013,.07));
+   col*=1.-.66*glow(c-.215,130.);
+   col+=.43*tint*glow(c-.32,250.);
+   col+=vec3(.55)*glow(c-.106,800.);
+   float spec=box(u+.48,.08,.038)*box(h-.61,.25,.05);
+   spec+=box(u+.30,.019,.015)*box(h-.62,.22,.04);
+   spec+=box(u-.66,.049,.016)*box(h-.42,.21,.04);
+   spec+=box(h-.92,.044,.04)*.96;
+   spec+=box(line+.18,.017,.025)*.73+.7*glow(line+.24,66.);
+   spec+=.83*box(h+.88,.024,.02);
+   spec+=.85*box(u-.9,.018,.01)*box(h-.33,.35,.07);
+   spec+=2.7*pow(max(dot(R,normalize(vec3(-.48,.6,.66))),0.),75.);
+   spec+=1.6*pow(max(dot(R,normalize(vec3(.56,-.7,-.45))),0.),62.);
+   col=mix(col,vec3(1.),clamp(spec+fres*.46,0.,1.));
+   col+=.15*max(spec-1.,0.);
+   float alpha=clamp(.51+.36*(1.-c)+spec*.5+band*.23,.0,1.);
+   gl_FragColor=vec4(col,alpha);
+ }`);
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);
+ const loc=k=>gl.getUniformLocation(p,k),vars={};
+ for(const k of ['size','scale','spin','shift','time','ring','tint'])vars[k]=loc(k);
+ function mesh(a,b){
+  const points=[],idx=[];
+  for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){
+    points.push(i/a,j/b);
+    if(i<a&&j<b){let k=i*(b+1)+j;idx.push(k,k+b+1,k+1,k+1,k+b+1,k+b+2)}
+  }
+  const vert=gl.createBuffer(),index=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,vert);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points),gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+  return {vert,index,count:idx.length};
+ }
+ const fine=mesh(132,72),low=mesh(44,26),uv=gl.getAttribLocation(p,'uv');
+ gl.enableVertexAttribArray(uv);
+ gl.enable(gl.CULL_FACE);gl.enable(gl.BLEND);
+ gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ const aqua=[.016,.73,.71],rose=[1,.38,.44],violet=[.52,.4,.97],honey=[1,.58,.03],water=[.43,.85,.89];
+ const sin=Math.sin,cos=Math.cos;
+ function paint(t,scene,x,y){
+  const w=canvas.width,h=canvas.height,d=Math.min(w/3.35,h/2.69);
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(vars.size,2*d/w,2*d/h);gl.uniform1f(vars.time,t);
+  const lift=.051*sin(.86*t),a=.16*sin(t*.56)+x,b=.12*cos(.63*t)+y;
+  function shape(color,pos,rot,axis,r=0,small=false,back=false){
+    const m=small?low:fine;
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.vert);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.index);
+    gl.uniform3fv(vars.tint,color);gl.uniform3fv(vars.scale,axis);gl.uniform3fv(vars.spin,rot);
+    gl.uniform3f(vars.shift,pos[0],pos[1]+lift,pos[2]);gl.uniform1f(vars.ring,r);
+    gl.cullFace(back?gl.FRONT:gl.BACK);
+    gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);
+  }
+  function drop(col,X,Y,R,T){
+    shape(col,[X+.08*sin(t*.48+T)+x*.08,Y+.07*cos(t*.77+T)+y*.13,.33],[0,0,0],[R,R,R],0,true);
+  }
+  if(scene===0){
+    const ring=back=>shape(aqua,[-.185,.055,0],[.23+b,-.64+a,.52+.12*sin(.35*t)],[.233,.233,.29],.825,false,back);
+    ring(true);
+    shape(rose,[.31,-.28,.09],[1.04+b*.56,.1+a*.43,.11+.12*cos(.68*t)],[1.08,.88,.14]);
+    ring(false);
+    drop(rose,.91,.72,.181,0);drop(water,1.23,.46,.057,1.5);
+    drop(aqua,-1.03,-.67,.115,1.2);drop(water,-1.27,-.44,.046,2.8);
+  }else if(scene===1){
+    for(let i=-2;i<=2;i++){
+      const phase=t*.6+i*.91;
+      shape(i%2===0?aqua:violet,[.17*sin(phase)+i*.036,i*(.4+.037*sin(t*.7)),-i*.035],[1.27+b*.44+.1*sin(phase),a+.28*i,.2+.16*cos(phase)],[1.14-i*i*.106,.66,.104]);
+    }
+    drop(violet,-1.1,.63,.14,1.8);drop(water,1.14,-.32,.126,.2);drop(aqua,.86,.96,.065,3.1);
+  }else{
+    shape(aqua,[-.24,.13,0],[.23+b,-.49+a,-.22],[.98,.97,.24]);
+    shape(rose,[-.02,-.53,-.1],[1.34+b*.44,-.18+a,.26+.14*cos(.64*t)],[1.39,.8,.12]);
+    shape(honey,[.34+.14*cos(.71*t)+a*.16,.02+.18*sin(.71*t),.37],[.1+b,.36+a,.14],[.64,.64,.56]);
+    drop(honey,-.98,.76,.116,.4);drop(rose,1.13,.71,.085,2);drop(water,-.84,-.96,.116,1.8);
+  }
+ }
+ return paint;
+}
+(function(){
+const root=$('#dna'),glass=$('#glass'),canvas=$('#object'),play=$('#playback'),phases=$$('.phase');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduce.matches,visible=true,scene=0,elapsed=0,t=0,prev=0,loop=0,paint;
+let dx=0,dy=0,x=0,y=0,start=null;
+const copy=[
+ ['先听你说','洗完脸，脸颊有一点紧。','护肤的第一步，是听见自己的感受。'],
+ ['把差别讲清楚','一瓶水、一支乳、一罐霜。','同样写着保湿，为什么肤感各不相同？'],
+ ['由你来选','回到洗手台前，给自己五分钟。','今天，哪些步骤让你觉得舒服？']
+];
+function fallback(){
+ paint=null;glass.classList.remove('live');canvas.hidden=true;
+ $('.gesture span').textContent='点击切换';
+ glass.setAttribute('aria-label','点击切换品牌主题');
+ $('#rescue').style.backgroundImage='url(images/i'+(scene+1)+'.webp)';
+}
+function frame(){if(paint)paint(t,scene,x,y)}
+function resize(){
+ const scale=Math.min(window.devicePixelRatio||1,1.8,1500/Math.max(1,glass.clientWidth));
+ canvas.width=Math.round(glass.clientWidth*scale);canvas.height=Math.round(glass.clientHeight*scale);
+ frame();
+}
+function change(i,manual){
+ scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);
+ phases.forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
+ $('#folioNo').textContent='0'+(i+1);
+ $('#folioEn').textContent=editions[i][1];
+ $('#promise').textContent=copy[i][0];$('#story').innerHTML=copy[i].slice(1).join('<br>');
+ $('#readSeries span').textContent='走进'+editions[i][0];
+ if(!paint)fallback();if(paused){x=0;y=0}
+ if(!reduce.matches&&!paused&&glass.animate){
+  $('.prose').animate([{opacity:.08,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'});
+  (paint?canvas:$('#rescue')).animate([{opacity:.1,transform:'translateY(10px) scale(.94)'},{opacity:1,transform:'none'}],{duration:750,easing:'ease-out'});
+ }
+ if(manual)root.style.setProperty('--elapsed',paused?1:0);
+ frame();
+}
+function run(ms){
+ loop=0;
+ if(!visible||document.hidden||paused)return;
+ if(ms-prev>=30){
+   const dt=Math.min(.08,(ms-prev)/1000);prev=ms;
+   t+=dt;
+   if(!start&&!$('#compass').open&&!root.matches(':focus-within'))elapsed+=dt;
+   if(elapsed>12)change((scene+1)%3,false);
+   root.style.setProperty('--elapsed',elapsed/12);
+   x+=(dx-x)*.13;y+=(dy-y)*.13;frame();
+ }
+ loop=requestAnimationFrame(run);
+}
+function playback(){
+ play.setAttribute('aria-label',paused?'播放动画':'暂停动画');
+ play.querySelector('path').setAttribute('d',paused?'M7 4v16l12-8z':'M7 5h3v14H7zm7 0h3v14h-3z');
+ root.style.setProperty('--elapsed',paused?1:elapsed/12);
+ if(!loop&&!paused&&visible&&!document.hidden)loop=requestAnimationFrame(run);
+}
+play.onclick=()=>{paused=!paused;play.blur();playback()};
+phases.forEach((btn,k)=>btn.onclick=e=>{change(k,true);if(e.detail)btn.blur()});
+$$('[data-page]').forEach(btn=>btn.onclick=()=>choose(+btn.dataset.page));
+$('#readSeries').onclick=()=>choose(9,scene+1);
+$('.logo').onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});$('.signature').focus({preventScroll:true})}};
+const map=$('#compass');
+$('#mapOpen').onclick=()=>map.showModal();
+document.querySelectorAll(".branches button").forEach((btn,i)=>btn.onclick=()=>{map.close();change(i,true);choose(9,i+1)});
+glass.onpointerdown=e=>{
+ if(e.button!==0)return;
+ start={sx:e.clientX,sy:e.clientY,x:dx,y:dy,id:e.pointerId};glass.setPointerCapture(e.pointerId);
+};
+glass.onpointermove=e=>{
+ if(start){
+  dx=start.x+(e.clientX-start.sx)*5/glass.clientWidth;dy=start.y+(e.clientY-start.sy)*3/glass.clientHeight;
+  if(paused){x=dx;y=dy;frame()}
+ }else if(!paused&&e.pointerType==='mouse'){
+  const r=glass.getBoundingClientRect();
+  dx=(e.clientX-r.left-r.width/2)*.9/r.width;dy=(e.clientY-r.top-r.height/2)*.65/r.height;
+ }
+};
+glass.onpointercancel=()=>{start=null};
+glass.onpointerup=e=>{
+ if(!start)return;
+ if(Math.hypot(e.clientX-start.sx,e.clientY-start.sy)<7)change((scene+1)%3,true);
+ start=null;glass.blur();
+};
+glass.onpointerleave=()=>{if(!start&&!paused)dx=dy=0};
+glass.onkeydown=e=>{if(['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change((scene+(e.key==='ArrowLeft'?2:1))%3,true)}};
+function init(){
+ try{paint=studio(canvas);if(!paint)return fallback();canvas.hidden=false;glass.classList.add('live');resize()}catch(err){console.warn(err);fallback()}
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
+canvas.addEventListener('webglcontextrestored',init);
+window.addEventListener('resize',resize);
+document.addEventListener('visibilitychange',playback);
+if(reduce.addEventListener)reduce.addEventListener('change',()=>{paused=reduce.matches;playback()});
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!paint&&!canvas.hidden)init();playback()}).observe(root);
+else init();
+playback();
+})();
