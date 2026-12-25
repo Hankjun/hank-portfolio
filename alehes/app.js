@@ -90,7 +90,7 @@ function show(i){
  $('#tags').textContent=w.tags.split(' ').map(s=>'#'+s).join(' ');
  $('#color').innerHTML=w.palette.split(' ').map(hex=>'<i style="background:#'+hex+'" title="#'+hex.toUpperCase()+'" aria-label="配色 #'+hex+'"></i>').join('');
  $('#seeProduct').hidden=!w.product||cat===10;
- $('#note').textContent=w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
+ $('#note').textContent=['emulsion','lotion','hydra'].includes(w.product)?'品牌原始资料 · 商品页截图与详情图':w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
  $('#pos').textContent=(index+1)+' / '+items.length;
  $('#prev').hidden=$('#next').hidden=items.length<2;
  mark();
@@ -124,7 +124,7 @@ let x,y;
 $('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('#art').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index-Math.sign(dx))};
 const skuButtons=$$('#products button');
-const productKeywords={
+const productKeywords={hydra:'009 沁润柔肤面霜 50g hydra-soothing cream 霍霍巴油 牛油果脂 氢化卵磷脂 山茶籽油 神经酰胺 NP 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 泛醇 尿囊素 甘草酸二钾',lotion:'008 沁润柔肤精华水 100ml hydra-soothing essence lotion 喷雾 微雾 喷头 丁二醇 尿囊素 泛醇 铁皮石斛茎提取物 银耳提取物 透明质酸钠 甘草酸二钾 海藻糖 二裂酵母发酵产物溶胞产物',emulsion:'007 沁润柔肤精华乳 100ml 乳液 hydra-soothing essence emulsion 神经酰胺 NP 山茶籽油 甘草酸二钾 尿囊素 泛醇 铁皮石斛茎提取物 银耳提取物 透明质酸钠 甜菜碱 海藻糖 二裂酵母发酵产物溶胞产物',
  cleanser:'001 焕颜净润洁面膏 100g renewal hydrating cleanser',
  cream:'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺',
  soothing:'006 沁润柔肤面膜 28ml hydra-soothing facial mask 红花 蓝底 粉花 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 甘草酸二钾 尿囊素',
@@ -132,7 +132,7 @@ const productKeywords={
  essence:'004 精华水 100ml 生物多糖焕颜精华水 bio-polysaccharides essence lotion 半乳糖酵母样菌发酵产物滤液 透明质酸钠 铁皮石斛茎提取物 羟乙基纤维素 银耳多糖',
  hand:'003 手霜 护手霜 40g 手部护理 花鸟 bio-polysaccharides nourishing hand cream'
 };
-let sku='soothing',jumpTo=null;
+let sku='hydra',jumpTo=null;
 for(const btn of skuButtons){
  if(location.hash==='#'+btn.dataset.sku){sku=btn.dataset.sku;cat=10}
  btn.onclick=()=>{sku=btn.dataset.sku;choose(10)};
@@ -296,7 +296,7 @@ function resize(){
  frame();
 }
 function change(i,manual){
- scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);const destination=$('#at-entrance');destination.href=['#atlas','#touch','#jiangnan'][i];destination.textContent=['翻阅肌肤感知图鉴 ↓','对照六款质地 ↓','读江南四季 ↓'][i];
+ scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);const destination=$('#at-entrance');destination.href=['#atlas','#touch','#jiangnan'][i];destination.textContent=['翻阅肌肤感知图鉴 ↓','对照九款质地 ↓','读江南四季 ↓'][i];
  phases.forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
  $('#folioNo').textContent='0'+(i+1);
  $('#folioEn').textContent=editions[i][1];
@@ -406,8 +406,8 @@ const chapters=[
 '先说清想得到的感受，再回头看手上的东西。可以在喜欢的步骤旁写下原因，也可以给暂时说不清的那一步留个空白。',
 '明天早上，你最想为哪一步多留一分钟？',['c9','i6','h8']]
 ];
-const products={
- essence:['精华水','n2','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
+const products={hydra:['沁润柔肤面霜','t9','50 g','罐装面霜','取少量面霜，在手背推开。和抗皱焕颜修护面霜相比，哪一款更容易抹匀？片刻后再比较两边的触感。','透明质酸钠、甜菜碱、泛醇',4],lotion:['沁润柔肤精华水','s9','100 mL','微雾喷头','留意雾滴落在肌肤上的感觉。和同系列精华乳相比，轻轻按开后有什么不同？','透明质酸钠、银耳提取物、丁二醇',0],emulsion:['沁润柔肤精华乳','r7','100 mL','泵装乳液','按压泵头取少量乳液，推开时与精华水有什么不同？稍等片刻，再感受指腹下的触感。','银耳提取物、泛醇、神经酰胺 NP',1],
+ essence:['焕颜精华水','n2','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
  cream:['修护面霜','k3','50 g','奶冻状','从罐里挑起，再用指腹抹开。霜尖怎样落下，推到哪一步开始变薄？','山茶籽油、石斛多糖、银耳多糖',4],
  mask:['焕颜面膜','p4','28 mL × 5 片','轻薄膜布','展开时留意膜布的薄厚。贴到鼻翼和下巴时，哪里需要再抚平一次？','二裂酵母发酵产物溶胞产物、银耳多糖',5],
  soothing:['沁润柔肤面膜','q7','28 mL / 片','浸润膜布','贴上时先感到凉，还是先觉到湿？静敷 10 至 20 分钟取下，留意精华液的余量。','银耳提取物、海藻糖、尿囊素',6],
@@ -469,7 +469,7 @@ function compare(a,b){
  $$('#at-pairs button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.pair.split(',').every(k=>pair.includes(k))));
  [...$('#at-duo').children].forEach((box,j)=>{
  const key=pair[j],[short,pic,size,type,feel,ingredients,chapter]=products[key];
- box.innerHTML='<select aria-label="选择第'+(j+1)+'款产品">'+Object.keys(products).map(k=>'<option value="'+k+'" '+(k===key?'selected':'')+'>'+products[k][0]+'</option>').join('')+'</select><img loading="lazy" src="'+img(pic)+'" alt="'+short+'质地概念影像"><div class="at-pad"><small>'+size+'</small><h3>'+type+'</h3><p>'+feel+'</p><div class="at-ingredients">成分摘录<br>'+ingredients+'</div>'+link(key)+'<button class="at-related" data-chapter="'+chapter+'">'+chapters[chapter][0]+' ↗</button></div>';
+ box.innerHTML='<select aria-label="选择第'+(j+1)+'款产品">'+Object.keys(products).map(k=>'<option value="'+k+'" '+(k===key?'selected':'')+'>'+products[k][0]+'</option>').join('')+'</select><img loading="lazy" src="'+img(pic)+'" alt="'+short+'产品影像"><div class="at-pad"><small>'+size+'</small><h3>'+type+'</h3><p>'+feel+'</p><div class="at-ingredients">成分摘录<br>'+ingredients+'</div>'+link(key)+'<button class="at-related" data-chapter="'+chapter+'">'+chapters[chapter][0]+' ↗</button></div>';
  box.querySelector('select').onchange=e=>{
  const x=e.target.value,other=x===pair[1-j]?key:pair[1-j];
  if(j)compare(other,x);else compare(x,other);
@@ -504,7 +504,7 @@ document.addEventListener('click',e=>{
  if(d.go){if(reader.open)reader.close();sku=d.go;choose(10)}
  if(d.book){reader.close();choose(9);show(items.findIndex(w=>w.id===d.book))}
  if(d.pair)compare(...d.pair.split(','));
- if(d.compare){compare(d.compare,({essence:'cream',cream:'essence',mask:'soothing',soothing:'mask',hand:'cleanser',cleanser:'hand'})[d.compare]);jump('touch')}
+ if(d.compare){compare(d.compare,({hydra:'cream',emulsion:'lotion',lotion:'emulsion',essence:'cream',cream:'essence',mask:'soothing',soothing:'mask',hand:'cleanser',cleanser:'hand'})[d.compare]);jump('touch')}
  if(d.senses){$('#compass').close();jump(d.senses)}
 });
 route();
