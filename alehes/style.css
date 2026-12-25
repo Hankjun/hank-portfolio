@@ -420,5 +420,23 @@ dialog p{margin:9px 0;line-height:1.7}
 #art .photo:is(.r6,.r7,.r8,.r9,.s6,.s7,.s8,.s9,.t6,.t7,.t8,.t9){aspect-ratio:880/436}
 #art .photo:is(.r6,.r7,.r8,.r9,.s6,.s7,.s8,.s9,.t6,.t7,.t8,.t9) img{object-fit:contain}
 .tile .r9 img{object-position:84% center}.tile .s6 img{object-position:6% center}.tile .s9 img{object-position:38% center}.tile .t9 img{object-position:73% center}.tile .t6 img{object-position:21% center}
+#art .photo:is(.u6,.u7,.u8,.u9,.v6,.v7,.v8,.v9,.w6,.w7,.w8,.w9){aspect-ratio:880/436}
+#art .photo:is(.u6,.u7,.u8,.u9,.v6,.v7,.v8,.v9,.w6,.w7,.w8,.w9) img{object-fit:contain}
+.tile .v8 img,.tile .w8 img{object-position:34% center}.tile .u8 img{object-position:64% center}.tile .u9 img{object-position:30% center}
+#at-pairs{flex-wrap:wrap;row-gap:0}
+#conditioner-card{background:#fcf6f3}#shampoo-card{background:#eff8fa}
+.scent-link{display:inline-block;margin-top:10px;color:#006f69;font-size:14px}
+#scents{background:#fcfaf5}
+.scent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5vw;margin-top:34px}
+.scent-grid img{width:100%;height:auto;display:block;margin:0 0 20px}
+.scent-grid h3{font:400 clamp(25px,2.2vw,39px)/1.4 var(--song);margin:9px 0 16px}
+.olf{font-size:14px;line-height:1.8}
+.olf>div{display:grid;grid-template-columns:3.4em 1fr;padding:7px 0}
+.olf b{font-weight:400;color:#097570}
+.scent-grid .olf{border-block:1px solid var(--hair);padding:8px 0;min-height:13em}
+#scents article p{margin:18px 0 10px;font-size:14px}
+.scent-grid blockquote{margin:0;font:400 18px/1.8 var(--song);color:#116662}
+.at-band>div{flex-wrap:wrap}
+@media(max-width:850px){.scent-grid{grid-template-columns:1fr;gap:46px}.scent-grid .olf{min-height:0}.scent-grid img{margin-bottom:12px}}
 
 #at-back{margin-bottom:12px}@media(max-width:950px){#at-back{margin-bottom:0}.aside-foot{display:flex}}

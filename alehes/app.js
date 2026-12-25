@@ -32,7 +32,7 @@ function updateNav(){
 }
 function photo(w,lazy=false){
   const poster=w.en?'<span class="poster"><strong>'+w.title+'</strong><small>'+w.en+'</small><em>ALEHES</em></span>':'';
-  return '<span class="photo '+w.id+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp?v=studio161" alt="'+w.title+' · '+w.tags+'">'+poster+'</span>';
+  return '<span class="photo '+w.id+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp?v=studio188" alt="'+w.title+' · '+w.tags+'">'+poster+'</span>';
 }
 function draw(){
   const query=input.value.trim().toLowerCase();
@@ -124,7 +124,7 @@ let x,y;
 $('#art').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('#art').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index-Math.sign(dx))};
 const skuButtons=$$('#products button');
-const productKeywords={hydra:'009 沁润柔肤面霜 50g hydra-soothing cream 霍霍巴油 牛油果脂 氢化卵磷脂 山茶籽油 神经酰胺 NP 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 泛醇 尿囊素 甘草酸二钾',lotion:'008 沁润柔肤精华水 100ml hydra-soothing essence lotion 喷雾 微雾 喷头 丁二醇 尿囊素 泛醇 铁皮石斛茎提取物 银耳提取物 透明质酸钠 甘草酸二钾 海藻糖 二裂酵母发酵产物溶胞产物',emulsion:'007 沁润柔肤精华乳 100ml 乳液 hydra-soothing essence emulsion 神经酰胺 NP 山茶籽油 甘草酸二钾 尿囊素 泛醇 铁皮石斛茎提取物 银耳提取物 透明质酸钠 甜菜碱 海藻糖 二裂酵母发酵产物溶胞产物',
+const productKeywords={bodywash:"010 奢护柔润沐浴露 LUXURY SOFTENING & MOISTURIZING BODY WASH 500ml 沐浴液 木质东方调 伟大乌木香 焚香、绿檀木、胡椒、紫罗兰叶 皮革、劳丹脂、杜松油、纸莎草、玫瑰 树脂、乌木、愈创木 积雪草提取物、银耳提取物、铁皮石斛提取物 ",conditioner:"011 奢护丰盈润发乳 LUXURY VOLUMIZING CONDITIONER 500ml 护发素 护发乳 修护 防断发 荒野玫瑰香 荔枝、玫瑰、粉红胡椒 树莓、纸莎草、月季、紫罗兰 麝香、皮革、琥珀、广藿香 何首乌提取物、银耳提取物、铁皮石斛茎提取物、多重氨基酸 ",shampoo:"012 奢护强韧洗发露 LUXURY REPAIR & STRENGTHENING SHAMPOO 500ml 洗发水 控油 去屑 修护 防断发 东方木质调 颐和清檀香 香柠檬、小豆蔻、紫罗兰叶 麝香、榄香脂、乳香 檀香木、鸢尾香、雪松 丝心蛋白、银耳提取物、铁皮石斛茎提取物、多重氨基酸 详情页另列石斛提取物、何首乌提取物、侧柏叶提取物和水解小麦蛋白。",hydra:'009 沁润柔肤面霜 50g hydra-soothing cream 霍霍巴油 牛油果脂 氢化卵磷脂 山茶籽油 神经酰胺 NP 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 泛醇 尿囊素 甘草酸二钾',lotion:'008 沁润柔肤精华水 100ml hydra-soothing essence lotion 喷雾 微雾 喷头 丁二醇 尿囊素 泛醇 铁皮石斛茎提取物 银耳提取物 透明质酸钠 甘草酸二钾 海藻糖 二裂酵母发酵产物溶胞产物',emulsion:'007 沁润柔肤精华乳 100ml 乳液 hydra-soothing essence emulsion 神经酰胺 NP 山茶籽油 甘草酸二钾 尿囊素 泛醇 铁皮石斛茎提取物 银耳提取物 透明质酸钠 甜菜碱 海藻糖 二裂酵母发酵产物溶胞产物',
  cleanser:'001 焕颜净润洁面膏 100g renewal hydrating cleanser',
  cream:'002 面霜 50g anti-wrinkle resurfacing cream 玻色因 神经酰胺',
  soothing:'006 沁润柔肤面膜 28ml hydra-soothing facial mask 红花 蓝底 粉花 透明质酸钠 二裂酵母发酵产物溶胞产物 海藻糖 银耳提取物 甜菜碱 铁皮石斛茎提取物 甘草酸二钾 尿囊素',
@@ -132,7 +132,7 @@ const productKeywords={hydra:'009 沁润柔肤面霜 50g hydra-soothing cream �
  essence:'004 精华水 100ml 生物多糖焕颜精华水 bio-polysaccharides essence lotion 半乳糖酵母样菌发酵产物滤液 透明质酸钠 铁皮石斛茎提取物 羟乙基纤维素 银耳多糖',
  hand:'003 手霜 护手霜 40g 手部护理 花鸟 bio-polysaccharides nourishing hand cream'
 };
-let sku='hydra',jumpTo=null;
+let sku='shampoo',jumpTo=null;
 for(const btn of skuButtons){
  if(location.hash==='#'+btn.dataset.sku){sku=btn.dataset.sku;cat=10}
  btn.onclick=()=>{sku=btn.dataset.sku;choose(10)};
@@ -296,7 +296,7 @@ function resize(){
  frame();
 }
 function change(i,manual){
- scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);const destination=$('#at-entrance');destination.href=['#atlas','#touch','#jiangnan'][i];destination.textContent=['翻阅肌肤感知图鉴 ↓','对照九款质地 ↓','读江南四季 ↓'][i];
+ scene=i;elapsed=0;dx=dy=0;root.dataset.scene=String(i);const destination=$('#at-entrance');destination.href=['#atlas','#touch','#jiangnan'][i];destination.textContent=['翻阅肌肤感知图鉴 ↓','对照十二款质地 ↓','读江南四季 ↓'][i];
  phases.forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
  $('#folioNo').textContent='0'+(i+1);
  $('#folioEn').textContent=editions[i][1];
@@ -406,7 +406,7 @@ const chapters=[
 '先说清想得到的感受，再回头看手上的东西。可以在喜欢的步骤旁写下原因，也可以给暂时说不清的那一步留个空白。',
 '明天早上，你最想为哪一步多留一分钟？',['c9','i6','h8']]
 ];
-const products={hydra:['沁润柔肤面霜','t1','50 g','罐装面霜','取少量面霜，在手背推开。和抗皱焕颜修护面霜相比，哪一款更容易抹匀？片刻后再比较两边的触感。','透明质酸钠、甜菜碱、泛醇',4],lotion:['沁润柔肤精华水','s1','100 mL','微雾喷头','留意雾滴落在肌肤上的感觉。和同系列精华乳相比，轻轻按开后有什么不同？','透明质酸钠、银耳提取物、丁二醇',0],emulsion:['沁润柔肤精华乳','r1','100 mL','泵装乳液','按压泵头取少量乳液，推开时与精华水有什么不同？稍等片刻，再感受指腹下的触感。','银耳提取物、泛醇、神经酰胺 NP',1],
+const products={bodywash:["奢护柔润沐浴露","u1","500 mL","透明凝露 · 伟大乌木香","把透明凝露在掌心揉开，观察泡沫由疏到密的过程。冲净后，留意皮肤上还剩下怎样的气味。","积雪草提取物、银耳提取物、铁皮石斛提取物",1],conditioner:["奢护丰盈润发乳","v1","500 mL","乳状 · 荒野玫瑰香","将乳液抹在半湿的发尾，留意手指梳过时的阻力。用清水冲净，再沿同一绺头发摸一次。","何首乌提取物、银耳提取物、铁皮石斛茎提取物、多重氨基酸",1],shampoo:["奢护强韧洗发露","w1","500 mL","起泡型 · 颐和清檀香","观察白沫怎样沿湿发散开。冲净后先单独感受发丝，再用润发乳，分别记录两次梳理的手感。","丝心蛋白、银耳提取物、铁皮石斛茎提取物、多重氨基酸",5],hydra:['沁润柔肤面霜','t1','50 g','罐装面霜','取少量面霜，在手背推开。和抗皱焕颜修护面霜相比，哪一款更容易抹匀？片刻后再比较两边的触感。','透明质酸钠、甜菜碱、泛醇',4],lotion:['沁润柔肤精华水','s1','100 mL','微雾喷头','留意雾滴落在肌肤上的感觉。和同系列精华乳相比，轻轻按开后有什么不同？','透明质酸钠、银耳提取物、丁二醇',0],emulsion:['沁润柔肤精华乳','r1','100 mL','泵装乳液','按压泵头取少量乳液，推开时与精华水有什么不同？稍等片刻，再感受指腹下的触感。','银耳提取物、泛醇、神经酰胺 NP',1],
  essence:['焕颜精华水','n2','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
  cream:['修护面霜','k3','50 g','奶冻状','从罐里挑起，再用指腹抹开。霜尖怎样落下，推到哪一步开始变薄？','山茶籽油、石斛多糖、银耳多糖',4],
  mask:['焕颜面膜','p4','28 mL × 5 片','轻薄膜布','展开时留意膜布的薄厚。贴到鼻翼和下巴时，哪里需要再抚平一次？','二裂酵母发酵产物溶胞产物、银耳多糖',5],
@@ -420,7 +420,7 @@ const seasons=[
 ['秋','南长街','沿着水巷回家','h5','河面把灯光折成一小段一小段。走过石桥，风从领口钻进来。到家时，书里还夹着昨天那片叶子。','今晚如果敷一片面膜，就放下手机，给自己留一段安静的时间。','soothing',6,'挑一片花色面膜，夹进信里','河边的灯亮了，今晚早点歇一歇。'],
 ['冬','惠山','窗上有一层薄雾','i9','从山脚回到屋里，眼镜蒙上一层雾。摘下眼镜，捧着热茶，掌心比脸颊更早暖起来。','睡前旋开面霜，留意指腹下的阻力。两边脸颊，需要一样多吗？','cream',4,'给远方的朋友','天短了，愿你有一盏灯，有一个从容的夜晚。']
 ];
-const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp?v=studio161',name=k=>$('#'+k+'-card h2').textContent;
+const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp?v=studio188',name=k=>$('#'+k+'-card h2').textContent;
 const reader=$('#at-reader'),cover=$('#at-cover'),rows=$('#at-list');
 let active=0,origin='';
 function url(hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch(err){}}
@@ -504,7 +504,7 @@ document.addEventListener('click',e=>{
  if(d.go){if(reader.open)reader.close();sku=d.go;choose(10)}
  if(d.book){reader.close();choose(9);show(items.findIndex(w=>w.id===d.book))}
  if(d.pair)compare(...d.pair.split(','));
- if(d.compare){compare(d.compare,({hydra:'cream',emulsion:'lotion',lotion:'emulsion',essence:'cream',cream:'essence',mask:'soothing',soothing:'mask',hand:'cleanser',cleanser:'hand'})[d.compare]);jump('touch')}
+ if(d.compare){compare(d.compare,({bodywash:'shampoo',conditioner:'shampoo',shampoo:'conditioner',hydra:'cream',emulsion:'lotion',lotion:'emulsion',essence:'cream',cream:'essence',mask:'soothing',soothing:'mask',hand:'cleanser',cleanser:'hand'})[d.compare]);jump('touch')}
  if(d.senses){$('#compass').close();jump(d.senses)}
 });
 route();
