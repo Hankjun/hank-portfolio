@@ -411,17 +411,14 @@ dialog p{margin:9px 0;line-height:1.7}
 @media(max-width:350px){
 .logo strong{font-size:18px}.logo>span{font-size:11px}.logo .bar{margin-inline:4px}
 }
-#emulsion-card{background:#eef9f8}
-:is(#emulsion-card,#lotion-card,#hydra-card) .pack img{object-fit:cover;object-position:center 62%}
-#art .photo:is([class*=" r"],[class*=" s"],[class*=" t"]){aspect-ratio:auto;display:flex;justify-content:center;background:#f6faf9}
-#art .photo:is([class*=" r"],[class*=" s"],[class*=" t"]) img{height:auto;max-height:86dvh;object-fit:contain}
-.tile .photo:is([class*=" r"],[class*=" s"],[class*=" t"]) img{object-fit:contain;background:#edf6f4}
-.tile .photo:is(.r2,.r3,.r7,.s2,.s3,.s9,.t9,.t2,.t3) img{object-fit:cover;object-position:50% 64%}
 @media(min-width:681px) and (max-width:1660px){#products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:866px){#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){#art .photo:is([class*=" r"],[class*=" s"],[class*=" t"]) img{max-height:none}#at-pairs{flex-wrap:wrap;gap:0 12px}}
+@media(max-width:760px){#at-pairs{flex-wrap:wrap;gap:0 12px}}
 @media(min-width:1131px){#products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#products button{padding:8px 2px;font-size:13px}}
 @media(min-width:681px) and (max-width:1130px){#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){#products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+#art .photo:is(.r6,.r7,.r8,.r9,.s6,.s7,.s8,.s9,.t6,.t7,.t8,.t9){aspect-ratio:880/436}
+#art .photo:is(.r6,.r7,.r8,.r9,.s6,.s7,.s8,.s9,.t6,.t7,.t8,.t9) img{object-fit:contain}
+.tile .r9 img{object-position:84% center}.tile .s6 img{object-position:6% center}.tile .s9 img{object-position:38% center}.tile .t9 img{object-position:73% center}.tile .t6 img{object-position:21% center}
 
 #at-back{margin-bottom:12px}@media(max-width:950px){#at-back{margin-bottom:0}.aside-foot{display:flex}}

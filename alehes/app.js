@@ -32,7 +32,7 @@ function updateNav(){
 }
 function photo(w,lazy=false){
   const poster=w.en?'<span class="poster"><strong>'+w.title+'</strong><small>'+w.en+'</small><em>ALEHES</em></span>':'';
-  return '<span class="photo '+w.id+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp" alt="'+w.title+' · '+w.tags+'">'+poster+'</span>';
+  return '<span class="photo '+w.id+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp?v=studio161" alt="'+w.title+' · '+w.tags+'">'+poster+'</span>';
 }
 function draw(){
   const query=input.value.trim().toLowerCase();
@@ -90,7 +90,7 @@ function show(i){
  $('#tags').textContent=w.tags.split(' ').map(s=>'#'+s).join(' ');
  $('#color').innerHTML=w.palette.split(' ').map(hex=>'<i style="background:#'+hex+'" title="#'+hex.toUpperCase()+'" aria-label="配色 #'+hex+'"></i>').join('');
  $('#seeProduct').hidden=!w.product||cat===10;
- $('#note').textContent=['emulsion','lotion','hydra'].includes(w.product)?'品牌原始资料 · 商品页截图与详情图':w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
+ $('#note').textContent=w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
  $('#pos').textContent=(index+1)+' / '+items.length;
  $('#prev').hidden=$('#next').hidden=items.length<2;
  mark();
@@ -406,7 +406,7 @@ const chapters=[
 '先说清想得到的感受，再回头看手上的东西。可以在喜欢的步骤旁写下原因，也可以给暂时说不清的那一步留个空白。',
 '明天早上，你最想为哪一步多留一分钟？',['c9','i6','h8']]
 ];
-const products={hydra:['沁润柔肤面霜','t9','50 g','罐装面霜','取少量面霜，在手背推开。和抗皱焕颜修护面霜相比，哪一款更容易抹匀？片刻后再比较两边的触感。','透明质酸钠、甜菜碱、泛醇',4],lotion:['沁润柔肤精华水','s9','100 mL','微雾喷头','留意雾滴落在肌肤上的感觉。和同系列精华乳相比，轻轻按开后有什么不同？','透明质酸钠、银耳提取物、丁二醇',0],emulsion:['沁润柔肤精华乳','r7','100 mL','泵装乳液','按压泵头取少量乳液，推开时与精华水有什么不同？稍等片刻，再感受指腹下的触感。','银耳提取物、泛醇、神经酰胺 NP',1],
+const products={hydra:['沁润柔肤面霜','t1','50 g','罐装面霜','取少量面霜，在手背推开。和抗皱焕颜修护面霜相比，哪一款更容易抹匀？片刻后再比较两边的触感。','透明质酸钠、甜菜碱、泛醇',4],lotion:['沁润柔肤精华水','s1','100 mL','微雾喷头','留意雾滴落在肌肤上的感觉。和同系列精华乳相比，轻轻按开后有什么不同？','透明质酸钠、银耳提取物、丁二醇',0],emulsion:['沁润柔肤精华乳','r1','100 mL','泵装乳液','按压泵头取少量乳液，推开时与精华水有什么不同？稍等片刻，再感受指腹下的触感。','银耳提取物、泛醇、神经酰胺 NP',1],
  essence:['焕颜精华水','n2','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
  cream:['修护面霜','k3','50 g','奶冻状','从罐里挑起，再用指腹抹开。霜尖怎样落下，推到哪一步开始变薄？','山茶籽油、石斛多糖、银耳多糖',4],
  mask:['焕颜面膜','p4','28 mL × 5 片','轻薄膜布','展开时留意膜布的薄厚。贴到鼻翼和下巴时，哪里需要再抚平一次？','二裂酵母发酵产物溶胞产物、银耳多糖',5],
@@ -420,7 +420,7 @@ const seasons=[
 ['秋','南长街','沿着水巷回家','h5','河面把灯光折成一小段一小段。走过石桥，风从领口钻进来。到家时，书里还夹着昨天那片叶子。','今晚如果敷一片面膜，就放下手机，给自己留一段安静的时间。','soothing',6,'挑一片花色面膜，夹进信里','河边的灯亮了，今晚早点歇一歇。'],
 ['冬','惠山','窗上有一层薄雾','i9','从山脚回到屋里，眼镜蒙上一层雾。摘下眼镜，捧着热茶，掌心比脸颊更早暖起来。','睡前旋开面霜，留意指腹下的阻力。两边脸颊，需要一样多吗？','cream',4,'给远方的朋友','天短了，愿你有一盏灯，有一个从容的夜晚。']
 ];
-const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp',name=k=>$('#'+k+'-card h2').textContent;
+const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp?v=studio161',name=k=>$('#'+k+'-card h2').textContent;
 const reader=$('#at-reader'),cover=$('#at-cover'),rows=$('#at-list');
 let active=0,origin='';
 function url(hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch(err){}}
