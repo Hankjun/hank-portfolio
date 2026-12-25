@@ -440,3 +440,13 @@ dialog p{margin:9px 0;line-height:1.7}
 @media(max-width:850px){.scent-grid{grid-template-columns:1fr;gap:46px}.scent-grid .olf{min-height:0}.scent-grid img{margin-bottom:12px}}
 
 #at-back{margin-bottom:12px}@media(max-width:950px){#at-back{margin-bottom:0}.aside-foot{display:flex}}
+.pack{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+.pack img,.photo.packshot img,#at-duo img{object-fit:contain;box-sizing:border-box;object-position:center;background:#fff;padding:7%}
+.pack img{min-width:0;max-width:min(490px,100%);padding:8%}
+#at-duo img{padding:5%;max-height:380px;align-self:center}
+.photo.packshot{background:#fff}
+#art .photo.packshot img{padding:3%}
+.origin{position:absolute;top:9px;left:9px;font:500 11px/1.6 Arial,sans-serif;color:white;background:rgba(23,46,49,.78);border-radius:3px;padding:2px 7px;pointer-events:none;letter-spacing:.03em}
+.packshot .origin,.pack .origin{color:#015951;background:#e2f5f1}
+#art .origin{display:none}
+@media(max-width:700px){.origin{font-size:10px;top:4px;left:4px;padding:1px 4px}.pack img{max-width:min(310px,100%)}}

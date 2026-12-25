@@ -30,9 +30,11 @@ function updateNav(){
     b.querySelector('b').textContent=i===9?24:works.filter(w=>matches(w,i)).length;
   });
 }
+function provenance(w){return w.product&&w.id.endsWith('1')?'产品册主图':w.product||['a1','a5','a7','b4','c2','c7','c8','d3','d7','e1','e6','e7','f2','f3','f7','g4','g7','h4','h8','i8'].includes(w.id)?'AI 创意图':''}
 function photo(w,lazy=false){
+  const origin=provenance(w);
   const poster=w.en?'<span class="poster"><strong>'+w.title+'</strong><small>'+w.en+'</small><em>ALEHES</em></span>':'';
-  return '<span class="photo '+w.id+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp?v=studio188" alt="'+w.title+' · '+w.tags+'">'+poster+'</span>';
+  return '<span class="photo '+w.id+(origin==='产品册主图'?' packshot':'')+'"><img '+(lazy?'loading="lazy"':'')+' src="images/'+w.id+'.webp?v=proof1225" alt="'+w.title+' · '+w.tags+'">'+poster+(origin?'<span class="origin">'+origin+'</span>':'')+'</span>';
 }
 function draw(){
   const query=input.value.trim().toLowerCase();
@@ -84,13 +86,13 @@ function show(i){
  index=(i+items.length)%items.length;
  const w=items[index];
  $('#art').innerHTML=photo(w);
- $('#category').textContent=(w.code||sections[w.cat][0])+'  /  '+w.series;
+ $('#category').textContent=(provenance(w)||w.code||sections[w.cat][0])+'  /  '+w.series;
  $('#title').textContent=w.title;
  $('#caption').textContent=w.caption;
  $('#tags').textContent=w.tags.split(' ').map(s=>'#'+s).join(' ');
  $('#color').innerHTML=w.palette.split(' ').map(hex=>'<i style="background:#'+hex+'" title="#'+hex.toUpperCase()+'" aria-label="配色 #'+hex+'"></i>').join('');
  $('#seeProduct').hidden=!w.product||cat===10;
- $('#note').textContent=w.product?'AI 复刻与创意演绎 · 包装以实物为准。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
+ $('#note').textContent=provenance(w)==='产品册主图'?'产品册主图 · 爱俐海斯品牌资料':provenance(w)?'AI 创意图 · 包装细节请参照产品册主图。':editions.some(e=>e[0]===w.title)?'型录配色 · '+w.palette.toUpperCase().split(' ').map(x=>'#'+x).join('  '):w.cat===7?'成分主题示意图，不代表产品配方。':[2,4,5].includes(w.cat)?'AI 概念影像，产品以实际包装为准。':'ALEHES 品牌概念影像 · AI 创作';
  $('#pos').textContent=(index+1)+' / '+items.length;
  $('#prev').hidden=$('#next').hidden=items.length<2;
  mark();
@@ -407,12 +409,12 @@ const chapters=[
 '明天早上，你最想为哪一步多留一分钟？',['c9','i6','h8']]
 ];
 const products={bodywash:["奢护柔润沐浴露","u1","500 mL","透明凝露 · 伟大乌木香","把透明凝露在掌心揉开，观察泡沫由疏到密的过程。冲净后，留意皮肤上还剩下怎样的气味。","积雪草提取物、银耳提取物、铁皮石斛提取物",1],conditioner:["奢护丰盈润发乳","v1","500 mL","乳状 · 荒野玫瑰香","将乳液抹在半湿的发尾，留意手指梳过时的阻力。用清水冲净，再沿同一绺头发摸一次。","何首乌提取物、银耳提取物、铁皮石斛茎提取物、多重氨基酸",1],shampoo:["奢护强韧洗发露","w1","500 mL","起泡型 · 颐和清檀香","观察白沫怎样沿湿发散开。冲净后先单独感受发丝，再用润发乳，分别记录两次梳理的手感。","丝心蛋白、银耳提取物、铁皮石斛茎提取物、多重氨基酸",5],hydra:['沁润柔肤面霜','t1','50 g','罐装面霜','取少量面霜，在手背推开。和抗皱焕颜修护面霜相比，哪一款更容易抹匀？片刻后再比较两边的触感。','透明质酸钠、甜菜碱、泛醇',4],lotion:['沁润柔肤精华水','s1','100 mL','微雾喷头','留意雾滴落在肌肤上的感觉。和同系列精华乳相比，轻轻按开后有什么不同？','透明质酸钠、银耳提取物、丁二醇',0],emulsion:['沁润柔肤精华乳','r1','100 mL','泵装乳液','按压泵头取少量乳液，推开时与精华水有什么不同？稍等片刻，再感受指腹下的触感。','银耳提取物、泛醇、神经酰胺 NP',1],
- essence:['焕颜精华水','n2','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
- cream:['修护面霜','k3','50 g','奶冻状','从罐里挑起，再用指腹抹开。霜尖怎样落下，推到哪一步开始变薄？','山茶籽油、石斛多糖、银耳多糖',4],
- mask:['焕颜面膜','p4','28 mL × 5 片','轻薄膜布','展开时留意膜布的薄厚。贴到鼻翼和下巴时，哪里需要再抚平一次？','二裂酵母发酵产物溶胞产物、银耳多糖',5],
- soothing:['沁润柔肤面膜','q7','28 mL / 片','浸润膜布','贴上时先感到凉，还是先觉到湿？静敷 10 至 20 分钟取下，留意精华液的余量。','银耳提取物、海藻糖、尿囊素',6],
- cleanser:['洁面膏','j6','100 g','膏体起泡','加水揉开，观察泡沫的疏密。冲洗后，嘴角和额头的感觉有什么不同？','甘油、银耳多糖、铁皮石斛茎提取物',2],
- hand:['柔润手霜','m4','40 g','带淡香的霜体','在手背上推开，再活动一下指节。先记下触感，再单独描述那一缕香气。','乳木果油、铁皮石斛茎提取物、银耳多糖',1]
+ essence:['焕颜精华水','n1','100 mL','水状','沿掌纹流动时，水迹在哪里停下？轻按后，指腹离开时有没有牵连感？','半乳糖酵母样菌发酵产物滤液、银耳多糖',0],
+ cream:['修护面霜','k1','50 g','奶冻状','从罐里挑起，再用指腹抹开。霜尖怎样落下，推到哪一步开始变薄？','山茶籽油、石斛多糖、银耳多糖',4],
+ mask:['焕颜面膜','p1','28 mL × 5 片','轻薄膜布','展开时留意膜布的薄厚。贴到鼻翼和下巴时，哪里需要再抚平一次？','二裂酵母发酵产物溶胞产物、银耳多糖',5],
+ soothing:['沁润柔肤面膜','q1','28 mL / 片','浸润膜布','贴上时先感到凉，还是先觉到湿？静敷 10 至 20 分钟取下，留意精华液的余量。','银耳提取物、海藻糖、尿囊素',6],
+ cleanser:['洁面膏','j1','100 g','膏体起泡','加水揉开，观察泡沫的疏密。冲洗后，嘴角和额头的感觉有什么不同？','甘油、银耳多糖、铁皮石斛茎提取物',2],
+ hand:['柔润手霜','m1','40 g','带淡香的霜体','在手背上推开，再活动一下指节。先记下触感，再单独描述那一缕香气。','乳木果油、铁皮石斛茎提取物、银耳多糖',1]
 };
 const seasons=[
 ['春','蠡园','雨停在袖口','m9','春雨刚停，穿过月洞门，伞尖还在往下滴水。回家后把湿外套挂好，洗过手，才闻到袖口没散尽的花香。','在手背慢慢推开一小点手霜。今天的气味，会让你记起谁？','hand',1,'送一支花鸟手霜，附一行字','等下一个晴天，我们再去湖边走走。'],
@@ -420,7 +422,7 @@ const seasons=[
 ['秋','南长街','沿着水巷回家','h5','河面把灯光折成一小段一小段。走过石桥，风从领口钻进来。到家时，书里还夹着昨天那片叶子。','今晚如果敷一片面膜，就放下手机，给自己留一段安静的时间。','soothing',6,'挑一片花色面膜，夹进信里','河边的灯亮了，今晚早点歇一歇。'],
 ['冬','惠山','窗上有一层薄雾','i9','从山脚回到屋里，眼镜蒙上一层雾。摘下眼镜，捧着热茶，掌心比脸颊更早暖起来。','睡前旋开面霜，留意指腹下的阻力。两边脸颊，需要一样多吗？','cream',4,'给远方的朋友','天短了，愿你有一盏灯，有一个从容的夜晚。']
 ];
-const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp?v=studio188',name=k=>$('#'+k+'-card h2').textContent;
+const n=i=>'0'+(i+1),img=id=>'images/'+id+'.webp?v=proof1225',name=k=>$('#'+k+'-card h2').textContent;
 const reader=$('#at-reader'),cover=$('#at-cover'),rows=$('#at-list');
 let active=0,origin='';
 function url(hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch(err){}}
